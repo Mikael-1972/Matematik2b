@@ -307,7 +307,8 @@
 
     /**
      * Safe mathematical expression evaluator.
-     * Supports variables (e.g. t) via varsMap for evaluating functions like V(t).
+     * Supports variables (e.g. t) via varsMap for evaluating functions like V(t),
+     * as well as leading ± / +- for even-power equations.
      */
     function safeEvalMath(rawExpr, varsMap = {}) {
       if (!rawExpr || typeof rawExpr !== 'string') return NaN;
@@ -315,7 +316,9 @@
       if (!expr) return NaN;
 
       // Strip leading "V(t) =", "y =", "x =", "t =", "svar:"
-      expr = expr.replace(/^(v\s*\(\s*t\s*\)|y|x|t|svar)\s*=\s*/i, '');
+      expr = expr.replace(/^(v\s*\(\s*t\s*\)|y|x|t|svar)\s*=\s*/i, '').trim();
+      // Strip leading ± or +- so expressions like "±rot(4, 65)" or "+-65^(1/4)" evaluate cleanly
+      expr = expr.replace(/^(±|\+\s*-|-\s*\+)\s*/, '');
       expr = expr.toLowerCase();
 
       // Remove trailing units like "år", "timmar", "h", "%", "kr"
@@ -327,18 +330,19 @@
       expr = expr.replace(/·|×|\*/g, '*');
       expr = expr.replace(/÷/g, '/');
 
-      // Handle 2-argument log(base, value) BEFORE replacing Swedish commas with dots
+      // Handle 2-argument log(base, value) using a protected semicolon separator
       expr = expr.replace(/\blog\s*\(\s*([0-9]+(?:[.,][0-9]+)?)\s*,\s*([0-9]+(?:[.,][0-9]+)?)\s*\)/g, (_, b, v) => {
-        return `logBase(${b.replace(',', '.')}, ${v.replace(',', '.')})`;
+        return `logBase(${b.replace(',', '.')}; ${v.replace(',', '.')})`;
       });
 
-      // Handle rot(n, x)
+      // Handle rot(n, x) using a protected semicolon separator so decimal comma replacement won't break it
       expr = expr.replace(/\brot\s*\(\s*([0-9]+(?:[.,][0-9]+)?)\s*,\s*([0-9]+(?:[.,][0-9]+)?)\s*\)/g, (_, n, v) => {
-        return `Math.pow(${v.replace(',', '.')}, 1/(${n.replace(',', '.')}))`;
+        return `Math.pow(${v.replace(',', '.')}; 1/(${n.replace(',', '.')}))`;
       });
 
-      // Replace Swedish decimal commas with dots
+      // Replace Swedish decimal commas with dots, then restore protected function argument commas
       expr = expr.replace(/,/g, '.');
+      expr = expr.replace(/;/g, ',');
 
       // Support log_b(x) and logb(x)
       expr = expr.replace(/\blog_?\s*\(?([0-9.]+)\)?\s*\(\s*([^()]+)\s*\)/g, 'logBase($1, $2)');
@@ -394,7 +398,8 @@
         { label: 'lg( )', insert: 'lg(' },
         { label: '^( )', insert: '^(' },
         { label: 'rot( , )', insert: 'rot(' },
-        { label: '/', insert: '/' }
+        { label: '/', insert: '/' },
+        { label: '±', insert: '±' }
       ];
 
       // =========================================================================
@@ -424,6 +429,10 @@
         { n: 4, rhs: 65 }
       ]);
       const q1c_val = Math.pow(q1c.rhs, 1 / q1c.n);
+      const q1c_pm = q1c.n % 2 === 0 ? '\\pm ' : '';
+      const q1c_evenNote = q1c.n % 2 === 0
+        ? ` Eftersom exponenten $${q1c.n}$ är jämn får vi två reella rötter ($\\pm$).`
+        : '';
 
       // --- UPPGIFT 2 ---
       const q2 = pickRandom([
@@ -535,6 +544,10 @@
         { exp: 8, rhs: 15 }
       ]);
       const img1_1a_val = Math.pow(img1_1a.rhs, 1 / img1_1a.exp);
+      const img1_1a_pm = img1_1a.exp % 2 === 0 ? '\\pm ' : '';
+      const img1_1a_evenNote = img1_1a.exp % 2 === 0
+        ? ` Eftersom exponenten $${img1_1a.exp}$ är jämn finns det både en positiv och en negativ rot ($\\pm$).`
+        : '';
 
       const img1_1b = pickRandom([
         { rhs: 50 },
@@ -691,7 +704,7 @@
           id: '1a', part: 'A', qNum: '1a',
           title: 'Uppgift 1 a) — Lös ekvationen, svara exakt',
           pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt exakta svar här...',
           promptHtml: `<p class="text-slate-800">Lös ekvationen, svara exakt:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$\\lg x = ${q1a_exp}$</div>`,
           check: (input) => {
@@ -711,7 +724,7 @@
           id: '1b', part: 'A', qNum: '1b',
           title: 'Uppgift 1 b) — Lös exponentialekvationen exakt',
           pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. log_4(200) eller lg(200)/lg(4)',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Exakt uttryck (t.ex. log_b(y) eller lg(y)/lg(b))',
           promptHtml: `<p class="text-slate-800">Lös ekvationen, svara exakt:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$${q1b.a} \\cdot ${q1b.base}^x = ${q1b.rhs}$</div>`,
           check: (input) => {
@@ -733,19 +746,20 @@
           id: '1c', part: 'A', qNum: '1c',
           title: 'Uppgift 1 c) — Lös potensekvationen exakt',
           pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. 40^(1/3) eller rot(3, 40)',
+          type: 'math', toolbarButtons: standardMathToolbar,
+          placeholder: 'Exakt uttryck (t.ex. +-rot(n, a) eller +-a^(1/n))',
           promptHtml: `<p class="text-slate-800">Lös ekvationen, svara exakt:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$x^{${q1c.n}} = ${q1c.rhs}$</div>`,
           check: (input) => {
             const val = safeEvalMath(input);
             return !isNaN(val) && Math.abs(val - q1c_val) < 1e-6;
           },
-          hint1: `Detta är en potensekvation där variabeln $x$ sitter i basen och exponenten är $${q1c.n}$.`,
-          hint2: `Ta $${q1c.n}$:te roten ur båda led, eller upphöj båda led till $\\frac{1}{${q1c.n}}$.`,
+          hint1: `Detta är en potensekvation där variabeln $x$ sitter i basen och exponenten är $${q1c.n}$.${q1c_evenNote}`,
+          hint2: `Ta $${q1c.n}$:te roten ur båda led, eller upphöj båda led till $\\frac{1}{${q1c.n}}$.${q1c.n % 2 === 0 ? ' Glöm inte $\\pm$ framför roten!' : ''}`,
           solutionHtml: `
-            <p>Upphöj båda led till $\\frac{1}{${q1c.n}}$ (eller dra $${q1c.n}$:te roten ur båda led):</p>
-            <p class="mt-1">$x = ${q1c.rhs}^{1/${q1c.n}} = \\sqrt[${q1c.n}]{${q1c.rhs}}$</p>
-            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = ${q1c.rhs}^{1/${q1c.n}}$ (eller $\\sqrt[${q1c.n}]{${q1c.rhs}}$)</p>
+            <p>Upphöj båda led till $\\frac{1}{${q1c.n}}$ (eller dra $${q1c.n}$:te roten ur båda led):${q1c_evenNote}</p>
+            <p class="mt-1">$x = ${q1c_pm}${q1c.rhs}^{1/${q1c.n}} = ${q1c_pm}\\sqrt[${q1c.n}]{${q1c.rhs}}$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = ${q1c_pm}${q1c.rhs}^{1/${q1c.n}}$ (eller $${q1c_pm}\\sqrt[${q1c.n}]{${q1c.rhs}}$)</p>
           `
         },
         // 2
@@ -784,7 +798,7 @@
           id: '4a', part: 'A', qNum: '4a',
           title: 'Uppgift 4 a) — Beräkna logaritmuttrycket',
           pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt exakta svar här...',
           promptHtml: `<p class="text-slate-800">Beräkna utan digitala verktyg:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$\\lg ${formatSvNumber(q4a.a)} - \\lg ${formatSvNumber(q4a.b)}$</div>`,
           check: (input) => {
@@ -803,7 +817,7 @@
           id: '4b', part: 'A', qNum: '4b',
           title: 'Uppgift 4 b) — Beräkna sammansatt logaritmuttryck',
           pointsLabel: '(0/2/0)', ePts: 0, cPts: 2, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt exakta svar här...',
           promptHtml: `<p class="text-slate-800">Beräkna utan digitala verktyg:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$${q4b.c1} \\lg ${q4b.p1} - ${q4b.c2} \\lg ${q4b.p2} + 10^{\\lg ${q4b.k}}$</div>`,
           check: (input) => {
@@ -822,7 +836,7 @@
           id: '5a', part: 'A', qNum: '5a',
           title: 'Uppgift 5 a) — Lös logaritmekvationen',
           pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt exakta svar här...',
           promptHtml: `<p class="text-slate-800">Lös ekvationen:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$\\lg x = ${q5a_exp}$</div>`,
           check: (input) => {
@@ -841,7 +855,7 @@
           id: '5b', part: 'A', qNum: '5b',
           title: 'Uppgift 5 b) — Lös potensekvationen',
           pointsLabel: '(0/1/0)', ePts: 0, cPts: 1, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt exakta svar här...',
           promptHtml: `<p class="text-slate-800">Lös ekvationen:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$${q5b.base}^x \\cdot ${q5b.base}^{${q5b.k}} = ${q5b.base}^{${q5b.m}x}$</div>`,
           check: (input) => {
@@ -891,7 +905,7 @@
           id: '8', part: 'A', qNum: '8',
           title: 'Uppgift 8 — Beräkna potensuttryck givet logaritm',
           pointsLabel: '(0/1/0)', ePts: 0, cPts: 1, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt exakta svar här...',
           promptHtml: `<p class="text-slate-800">Beräkna det exakta värdet av $${q8.exprTex}$ om $\\lg x = ${q8.lgX}$.</p>`,
           check: (input) => {
             const val = safeEvalMath(input);
@@ -915,18 +929,19 @@
           id: '9a', part: 'A', qNum: '9a',
           title: 'Uppgift 9 a) — Lös potensekvationen exakt',
           pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. 11^(1/7) eller rot(7, 11)',
+          type: 'math', toolbarButtons: standardMathToolbar,
+          placeholder: 'Exakt uttryck (t.ex. +-rot(n, a) eller +-a^(1/n))',
           promptHtml: `<p class="text-slate-800">Lös ekvationen. Svara exakt:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$x^{${img1_1a.exp}} = ${img1_1a.rhs}$</div>`,
           check: (input) => {
             const val = safeEvalMath(input);
             return !isNaN(val) && Math.abs(val - img1_1a_val) < 1e-6;
           },
-          hint1: `Variabeln $x$ står i basen. Vilken räkneoperation tar bort exponenten $${img1_1a.exp}$?`,
-          hint2: `Upphöj båda led till $\\frac{1}{${img1_1a.exp}}$ (eller dra $${img1_1a.exp}$:te roten ur $${img1_1a.rhs}$).`,
+          hint1: `Variabeln $x$ står i basen. Vilken räkneoperation tar bort exponenten $${img1_1a.exp}$?${img1_1a_evenNote}`,
+          hint2: `Upphöj båda led till $\\frac{1}{${img1_1a.exp}}$ (eller dra $${img1_1a.exp}$:te roten ur $${img1_1a.rhs}$).${img1_1a.exp % 2 === 0 ? ' Kom ihåg $\\pm$ eftersom exponenten är jämn!' : ''}`,
           solutionHtml: `
-            <p>$x^{${img1_1a.exp}} = ${img1_1a.rhs} \\implies x = ${img1_1a.rhs}^{1/${img1_1a.exp}} = \\sqrt[${img1_1a.exp}]{${img1_1a.rhs}}$</p>
-            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = ${img1_1a.rhs}^{1/${img1_1a.exp}}$ (eller $\\sqrt[${img1_1a.exp}]{${img1_1a.rhs}}$)</p>
+            <p>$x^{${img1_1a.exp}} = ${img1_1a.rhs} \\implies x = ${img1_1a_pm}${img1_1a.rhs}^{1/${img1_1a.exp}} = ${img1_1a_pm}\\sqrt[${img1_1a.exp}]{${img1_1a.rhs}}$${img1_1a_evenNote}</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = ${img1_1a_pm}${img1_1a.rhs}^{1/${img1_1a.exp}}$ (eller $${img1_1a_pm}\\sqrt[${img1_1a.exp}]{${img1_1a.rhs}}$)</p>
           `
         },
         // 9b
@@ -934,7 +949,7 @@
           id: '9b', part: 'A', qNum: '9b',
           title: 'Uppgift 9 b) — Lös exponentialekvationen exakt',
           pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. lg(50)',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Exakt uttryck (t.ex. lg(y))',
           promptHtml: `<p class="text-slate-800">Lös ekvationen. Svara exakt:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$10^x = ${img1_1b.rhs}$</div>`,
           check: (input) => {
@@ -953,7 +968,7 @@
           id: '9c', part: 'A', qNum: '9c',
           title: 'Uppgift 9 c) — Lös ekvationen exakt',
           pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. log_2(30) eller lg(30)/lg(2)',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Exakt uttryck (t.ex. log_b(y) eller lg(y)/lg(b))',
           promptHtml: `<p class="text-slate-800">Lös ekvationen. Svara exakt:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$${img1_1c.add} + ${img1_1c.base}^x = ${img1_1c.rhs}$</div>`,
           check: (input) => {
@@ -991,7 +1006,7 @@
           id: '11a', part: 'A', qNum: '11a',
           title: 'Uppgift 11 a) — Lös logaritmekvationen exakt',
           pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt exakta svar här...',
           promptHtml: `<p class="text-slate-800">Lös ekvationen och svara exakt:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$${img1_3a.coeff} \\lg x - ${img1_3a.sub} = ${img1_3a.rhs}$</div>`,
           check: (input) => {
@@ -1011,7 +1026,7 @@
           id: '11b', part: 'A', qNum: '11b',
           title: 'Uppgift 11 b) — Lös exponentialekvationen exakt',
           pointsLabel: '(0/1/0)', ePts: 0, cPts: 1, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. lg(45)/3',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Exakt uttryck (t.ex. lg(y)/k)',
           promptHtml: `<p class="text-slate-800">Lös ekvationen och svara exakt:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$${img1_3b.mult} \\cdot 10^{${img1_3b.expCoeff}x} = ${img1_3b.rhs}$</div>`,
           check: (input) => {
@@ -1032,7 +1047,7 @@
           id: '12', part: 'A', qNum: '12',
           title: 'Uppgift 12 — Lös logaritm- och potensekvationen exakt',
           pointsLabel: '(0/2/0)', ePts: 0, cPts: 2, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. log_3(100) - 1',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Exakt uttryck (t.ex. log_b(y) - 1)',
           promptHtml: `<p class="text-slate-800">Lös ekvationen, och svara exakt:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$\\lg\\left(${img1_4_terms}\\right) = ${img1_4.lgRhs}$</div>`,
           check: (input) => {
@@ -1082,7 +1097,7 @@
           id: '14a', part: 'B', qNum: '14a',
           title: 'Uppgift 14 a) — Årlig procentuell värdeökning',
           pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Svara i procent, t.ex. 8',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Svara i procent...',
           promptHtml: `<p class="text-slate-800">${img2_6.names} har köpt en lägenhet för $${formatSvNumber(img2_6.start)}\\text{ kr}$. Lägenhetens värde kan beskrivas med</p>
             <div class="my-2 text-base font-semibold text-slate-900">$V(t) = ${formatSvNumber(img2_6.start)} \\cdot ${img2_6.ff}^t$</div>
             <p class="text-slate-800">där $V$ är lägenhetens värde i kr och $t$ är tiden i år efter köpet.</p>
@@ -1103,7 +1118,7 @@
           id: '14b', part: 'B', qNum: '14b',
           title: 'Uppgift 14 b) — Tid till ett visst lägenhetsvärde',
           pointsLabel: '(2/0/0)', ePts: 2, cPts: 0, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Svara i år (t.ex. 5,3)',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Svara i antal år...',
           promptHtml: `<p class="text-slate-800">Fortsättning på uppgift 14 ($V(t) = ${formatSvNumber(img2_6.start)} \\cdot ${img2_6.ff}^t$):</p>
             <p class="mt-1 font-medium text-slate-900">b) Efter hur lång tid kommer lägenheten vara värd $${formatSvNumber(img2_6.target)}\\text{ kr}$?</p>`,
           check: (input) => {
@@ -1130,7 +1145,7 @@
             { label: '1/12', insert: '1/12' },
             { label: '*', insert: '*' }
           ],
-          placeholder: 'T.ex. 2000000 * 1,08^(t/12)',
+          placeholder: 'Teckna funktionen V(t)...',
           promptHtml: `<p class="text-slate-800">Fortsättning på uppgift 14 ($V(t) = ${formatSvNumber(img2_6.start)} \\cdot ${img2_6.ff}^t$):</p>
             <p class="mt-1 font-medium text-slate-900">c) Teckna en ny funktion som anger lägenhetens värde $V$ i kr som funktion av tiden $t$, där tiden nu istället ska räknas i <strong>månader</strong> efter inköpet.</p>`,
           check: (input) => {
@@ -1158,7 +1173,7 @@
           id: '15', part: 'B', qNum: '15',
           title: 'Uppgift 15 — Genomsnittlig daglig procentuell ökning',
           pointsLabel: '(2/0/0)', ePts: 2, cPts: 0, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Svara i procent per dag (t.ex. 3,4)',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Svara i procent per dag...',
           promptHtml: `<p class="text-slate-800">En aktie har ökat i värde från $${img2_7.start}\\text{ kr}$ till $${img2_7.end}\\text{ kr}$ på en arbetsvecka ($${img2_7.days}$ dagar).</p>
             <p class="mt-1 font-medium text-slate-900">Hur stor har den genomsnittliga procentuella ökningen varit per dag?</p>`,
           check: (input) => {
@@ -1179,7 +1194,7 @@
           id: '16', part: 'B', qNum: '16',
           title: 'Uppgift 16 — Bestäm årtal för minskande population',
           pointsLabel: '(0/3/0)', ePts: 0, cPts: 3, aPts: 0,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Ange årtal (t.ex. 2046)',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Ange årtal...',
           promptHtml: `<p class="text-slate-800">Antalet isbjörnar i världen har minskat de senaste åren. Det främsta hotet mot isbjörnen är den globala temperaturhöjningen som bland annat gör att havsisarnas utbredning krymper.</p>
             <p class="mt-2 text-slate-800">År $${img2_8.y1}$ fanns det ungefär $${formatSvNumber(img2_8.n1)}$ isbjörnar i världen och år $${img2_8.y2}$ var antalet isbjörnar ungefär $${formatSvNumber(img2_8.n2)}$. Anta att den årliga procentuella förändringen av antalet isbjörnar var lika stor under tidsperioden och att förändringen fortsätter i samma takt även efter år $${img2_8.y2}$.</p>
             <p class="mt-2 font-medium text-slate-900">Bestäm vilket år som isbjörnarnas antal kan förväntas vara $${formatSvNumber(img2_8.target)}$.</p>`,
@@ -1204,7 +1219,7 @@
           id: '17', part: 'B', qNum: '17',
           title: 'Uppgift 17 — När har Alis och Veras bilar samma värde?',
           pointsLabel: '(0/1/2)', ePts: 0, cPts: 1, aPts: 2,
-          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Ange årtal (t.ex. 2023)',
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Ange årtal...',
           promptHtml: `<p class="text-slate-800">År $${img2_9.y1}$ köpte kompisarna Ali och Vera varsin bil. Ali köpte en helt ny lyxbil och visste redan då att bilen skulle minska i värde med åren. Vera köpte en veteranbil som en investering och antog att den skulle öka i värde genom åren. När de köpte sina bilar kostade Alis bil $${img2_9.ratio}$ gånger så mycket som Veras.</p>
             <p class="mt-2 text-slate-800">År $${img2_9.y2}$ gör båda en värdering av sina respektive bilar. Det visar sig att Alis bil nu är värd ${img2_9.aliDesc} av vad han köpte den för. Veras bil har på samma tid ${img2_9.veraDesc} sitt värde. Antag att värdet på respektive bil förändras exponentiellt med avseende på tiden.</p>
             <p class="mt-2 font-medium text-slate-900">Vilket år kommer Alis och Veras bil ha samma värde om värdet på respektive bil fortsätter ändras på samma sätt?</p>`,
@@ -1265,8 +1280,13 @@
                 <input
                   type="text"
                   id="input-${task.id}"
+                  name="answer-${task.id}-${variantCount}"
                   value="${state.userInput || ''}"
                   placeholder="${task.placeholder || 'Skriv ditt svar...'}"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
                   ${state.solved ? 'disabled' : ''}
                   onkeydown="if(event.key==='Enter') submitTask('${task.id}')"
                   class="flex-1 mono-font text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100 disabled:text-slate-500"
