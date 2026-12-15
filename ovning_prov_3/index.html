@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- KaTeX 0.16.11 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -24,31 +25,6 @@
     }
     .mono-font {
       font-family: 'JetBrains Mono', monospace;
-    }
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 0.2em;
-      font-size: 0.92em;
-      line-height: 1.1;
-    }
-    .frac > span:first-child {
-      border-bottom: 1.5px solid currentColor;
-      padding: 0 0.25em 1px 0.25em;
-    }
-    .frac > span:last-child {
-      padding: 1px 0.25em 0 0.25em;
-    }
-    .sqrt-wrap {
-      display: inline-flex;
-      align-items: center;
-    }
-    .sqrt-radicand {
-      border-top: 1.5px solid currentColor;
-      padding: 0 2px;
-      margin-left: -1px;
     }
     @keyframes fadeSlideIn {
       from { opacity: 0; transform: translateY(-6px); }
@@ -101,14 +77,14 @@
       <!-- Progress & Points Bar -->
       <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-3 flex-1 min-w-[200px]">
-          <span class="font-medium text-slate-600 whitespace-nowrap" id="progress-label">Avklarade: 0 / 14</span>
+          <span class="font-medium text-slate-600 whitespace-nowrap" id="progress-label">Avklarade: 0 / 24</span>
           <div class="w-full max-w-xs h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/60">
             <div id="progress-bar" class="h-full bg-emerald-500 transition-all duration-500 rounded-full" style="width: 0%"></div>
           </div>
         </div>
         <div class="flex items-center gap-2 font-medium">
           <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200/80" id="points-badge">
-            Poäng: 0 / 18 (0 E / 0 C)
+            Poäng: 0 / 32 (0 E / 0 C / 0 A)
           </span>
           <span class="text-slate-400 hidden md:inline" id="variant-seed-label">Variant #1</span>
         </div>
@@ -116,14 +92,14 @@
     </div>
   </header>
 
-  <!-- Inline Banner for Confirming New Variant (replaces confirm()) -->
+  <!-- Inline Banner for Confirming New Variant -->
   <div id="variant-confirm-banner" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-3">
     <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3 text-sm text-amber-900">
       <div class="flex items-center gap-2">
         <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
         </svg>
-        <span>Vill du slumpa fram nya tal för alla 11 uppgifter? Dina nuvarande svar och ledtrådar nollställs.</span>
+        <span>Vill du slumpa fram nya tal för alla 17 uppgifter? Dina nuvarande svar och ledtrådar nollställs.</span>
       </div>
       <div class="flex items-center gap-2">
         <button type="button" onclick="cancelNewVariant()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 cursor-pointer">
@@ -168,7 +144,7 @@
     <!-- PART A BANNER -->
     <div class="bg-slate-900 text-white rounded-xl px-5 py-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
       <div>
-        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Uppgift 1 – 8</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Uppgift 1 – 13</span>
         <h2 class="text-lg font-bold">Del A: Utan digitala verktyg</h2>
       </div>
       <span class="text-xs text-slate-300 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
@@ -183,7 +159,7 @@
     <div class="pt-4">
       <div class="bg-indigo-950 text-white rounded-xl px-5 py-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Uppgift 9 – 11</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Uppgift 14 – 17</span>
           <h2 class="text-lg font-bold">Del B: Digitala verktyg är tillåtna</h2>
         </div>
         <button
@@ -214,7 +190,7 @@
               <input
                 type="text"
                 id="calc-input"
-                placeholder="T.ex. log(0.84, 0.5) eller (54300/25000)^(1/6)"
+                placeholder="T.ex. log(1.08, 1.5) eller (103/87)^(1/5)"
                 class="w-full mono-font text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 onkeydown="if(event.key==='Enter') evaluateCalc()"
               />
@@ -234,7 +210,7 @@
               <button type="button" onclick="insertCalc('10^')" class="px-2.5 py-1 text-xs mono-font bg-slate-100 hover:bg-slate-200 rounded-md border border-slate-200 cursor-pointer">10^</button>
               <button type="button" onclick="insertCalc('(')" class="px-2.5 py-1 text-xs mono-font bg-slate-100 hover:bg-slate-200 rounded-md border border-slate-200 cursor-pointer">(</button>
               <button type="button" onclick="insertCalc(')')" class="px-2.5 py-1 text-xs mono-font bg-slate-100 hover:bg-slate-200 rounded-md border border-slate-200 cursor-pointer">)</button>
-              <button type="button" onclick="document.getElementById('calc-input').value=''; document.getElementById('calc-result').textContent='—';" class="px-2.5 py-1 text-xs bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-md border border-rose-200 cursor-pointer">Rensa</button>
+              <button type="button" onclick="document.getElementById('calc-input').value=''; document.getElementById('calc-result').textContent='—'; document.getElementById('calc-copy-btn').classList.add('hidden');" class="px-2.5 py-1 text-xs bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-md border border-rose-200 cursor-pointer">Rensa</button>
             </div>
           </div>
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
@@ -290,14 +266,21 @@
      */
     let variantCount = 0;
     let examTasks = [];
-    let taskStates = {}; // Keyed by subTaskId: { attempts, solved, solutionRevealed, userInput, selfAssessed }
+    let taskStates = {}; // Keyed by subTaskId
 
-    // Helper: Pick random item from array
     function pickRandom(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    // Helper: Format Swedish number with space as thousand separator and comma for decimals
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function formatSvNumber(num, decimals = null) {
       let fixed = decimals !== null ? Number(num.toFixed(decimals)) : num;
       let parts = fixed.toString().split('.');
@@ -305,7 +288,6 @@
       return parts.join(',');
     }
 
-    // Helper: Trigger KaTeX math rendering on any updated DOM node
     function typesetMath(el) {
       if (typeof renderMathInElement === 'function' && el) {
         renderMathInElement(el, {
@@ -318,76 +300,84 @@
       }
     }
 
-    // Helper: Custom logarithm with arbitrary base b: log_b(x)
     function logBase(base, val) {
       if (base <= 0 || base === 1 || val <= 0) return NaN;
       return Math.log10(val) / Math.log10(base);
     }
 
-    // Helper: Safe mathematical expression evaluator (supports log_b(x), log(b, x), lg, sqrt, cbrt, rot(n, x), ^)
-    function safeEvalMath(rawExpr) {
+    /**
+     * Safe mathematical expression evaluator.
+     * Supports variables (e.g. t) via varsMap for evaluating functions like V(t).
+     */
+    function safeEvalMath(rawExpr, varsMap = {}) {
       if (!rawExpr || typeof rawExpr !== 'string') return NaN;
-      let expr = rawExpr.trim().toLowerCase();
+      let expr = rawExpr.trim();
       if (!expr) return NaN;
 
-      // Remove "x =" or "svar:" prefix if student typed it
-      expr = expr.replace(/^(x|t|svar)\s*=\s*/i, '');
-      // Remove trailing units like "år", "timmar", "h", "%"
-      expr = expr.replace(/\s*(år|timmar|tim|h|%)\s*$/i, '');
-      // Remove spaces inside large numbers like "10 000" -> "10000"
+      // Strip leading "V(t) =", "y =", "x =", "t =", "svar:"
+      expr = expr.replace(/^(v\s*\(\s*t\s*\)|y|x|t|svar)\s*=\s*/i, '');
+      expr = expr.toLowerCase();
+
+      // Remove trailing units like "år", "timmar", "h", "%", "kr"
+      expr = expr.replace(/\s*(år|timmar|tim|h|%|kr)\s*$/i, '');
+      // Remove spaces inside large numbers like "2 000 000" -> "2000000"
       expr = expr.replace(/(\d)\s+(\d)/g, '$1$2');
       // Replace unicode math symbols
       expr = expr.replace(/−|–/g, '-');
       expr = expr.replace(/·|×|\*/g, '*');
       expr = expr.replace(/÷/g, '/');
 
-      // Handle 2-argument log(base, value) BEFORE replacing Swedish commas with dots!
-      // Example: log(0,84, 0,5) or log(4, 200) -> logBase(0.84, 0.5)
+      // Handle 2-argument log(base, value) BEFORE replacing Swedish commas with dots
       expr = expr.replace(/\blog\s*\(\s*([0-9]+(?:[.,][0-9]+)?)\s*,\s*([0-9]+(?:[.,][0-9]+)?)\s*\)/g, (_, b, v) => {
         return `logBase(${b.replace(',', '.')}, ${v.replace(',', '.')})`;
       });
 
-      // Handle rot(n, x) e.g. rot(3, 40) -> Math.pow(40, 1/3)
+      // Handle rot(n, x)
       expr = expr.replace(/\brot\s*\(\s*([0-9]+(?:[.,][0-9]+)?)\s*,\s*([0-9]+(?:[.,][0-9]+)?)\s*\)/g, (_, n, v) => {
         return `Math.pow(${v.replace(',', '.')}, 1/(${n.replace(',', '.')}))`;
       });
 
-      // Replace remaining Swedish decimal commas with dots
+      // Replace Swedish decimal commas with dots
       expr = expr.replace(/,/g, '.');
 
-      // Support log_b(x) and logb(x), e.g., log_4(200), log_0.84(0.5), log4(200)
+      // Support log_b(x) and logb(x)
       expr = expr.replace(/\blog_?\s*\(?([0-9.]+)\)?\s*\(\s*([^()]+)\s*\)/g, 'logBase($1, $2)');
-      // Support log_b x without parentheses around argument, e.g. log_4 200 or log_7 1000
       expr = expr.replace(/\blog_?\s*([0-9.]+)\s+([0-9.]+)/g, 'logBase($1, $2)');
 
-      // Support "lg 800" without parentheses -> "lg(800)" and "lg(800)"
+      // Support lg and log
       expr = expr.replace(/\blg\s*\(/g, 'Math.log10(');
       expr = expr.replace(/\blg\s+([0-9.]+)/g, 'Math.log10($1)');
-      // Fallback single-argument log(x) -> base 10
       expr = expr.replace(/\blog\s*\(/g, 'Math.log10(');
       expr = expr.replace(/\blog\s+([0-9.]+)/g, 'Math.log10($1)');
 
-      // Support cube root cbrt(x) and nth root notation like "3:e roten ur 40" or "3√40"
+      // Roots
       expr = expr.replace(/\bcbrt\s*\(/g, 'Math.cbrt(');
       expr = expr.replace(/(\d+)\s*:?[ae]?\s*roten\s+ur\s*\(?([0-9.]+)\)?/g, 'Math.pow($2, 1/$1)');
       expr = expr.replace(/(\d+)\s*√\s*\(?([0-9.]+)\)?/g, 'Math.pow($2, 1/$1)');
       expr = expr.replace(/√\s*\(?([0-9.]+)\)?/g, 'Math.sqrt($1)');
       expr = expr.replace(/\bsqrt\s*\(/g, 'Math.sqrt(');
 
-      // Replace ^ with ** for exponentiation
+      // Replace ^ with **
       expr = expr.replace(/\^/g, '**');
 
-      // Implicit multiplication e.g. 2(3) or 2Math.log10 or 2logBase
+      // Implicit multiplication e.g. 2(3), 2lg(...)
       expr = expr.replace(/(\d)\s*(Math\.|logBase|\()/g, '$1*$2');
 
-      // Security check: only allow numbers, operators, parentheses, Math.log10, Math.sqrt, Math.cbrt, Math.pow, logBase
+      // Substitute variables if provided (e.g. t)
+      for (const [varName, varVal] of Object.entries(varsMap)) {
+        const reImplicit = new RegExp(`(\\d)\\s*${varName}\\b`, 'g');
+        expr = expr.replace(reImplicit, `$1*(${varVal})`);
+        const reVar = new RegExp(`\\b${varName}\\b`, 'g');
+        expr = expr.replace(reVar, `(${varVal})`);
+      }
+
+      // Security check
       const sanitized = expr.replace(/Math\.(log10|sqrt|cbrt|pow)|logBase/g, '');
       if (/[^0-9+\-*/().,\s]/.test(sanitized)) {
         return NaN;
       }
 
       try {
-        // eslint-disable-next-line no-new-func
         const val = Function('logBase', '"use strict"; return (' + expr + ')')(logBase);
         return typeof val === 'number' && isFinite(val) ? val : NaN;
       } catch (e) {
@@ -396,117 +386,113 @@
     }
 
     /**
-     * Generates all 11 tasks with brand-new randomized values strictly distinct from the original exam.
+     * Generates all 17 tasks (24 subtasks) with randomized parameters.
      */
     function buildExamData() {
-      // --- UPPGIFT 1 (Original: 1a: lg x = -2, 1b: 2*7^x = 2000, 1c: x^3 = 50) ---
-      const q1a_exp = pickRandom([-1, -3, -4]); // Not -2
+      const standardMathToolbar = [
+        { label: 'log_b( )', insert: 'log_(' },
+        { label: 'lg( )', insert: 'lg(' },
+        { label: '^( )', insert: '^(' },
+        { label: 'rot( , )', insert: 'rot(' },
+        { label: '/', insert: '/' }
+      ];
+
+      // =========================================================================
+      // DEL A: UPPGIFT 1 – 13
+      // =========================================================================
+
+      // --- UPPGIFT 1 ---
+      const q1a_exp = pickRandom([-1, -3, -4]);
       const q1a_ans = Math.pow(10, q1a_exp);
       const q1a_dec = q1a_exp === -1 ? '0,1' : q1a_exp === -3 ? '0,001' : '0,0001';
       const q1a_frac = `\\frac{1}{${Math.pow(10, Math.abs(q1a_exp))}}`;
 
-      // 1b: a * b^x = c where ratio = c/a is NOT a simple power of b, solved cleanly with log_b(ratio)
-      const q1b_options = [
+      const q1b = pickRandom([
         { a: 3, base: 4, rhs: 600, ratio: 200 },
         { a: 5, base: 6, rhs: 2000, ratio: 400 },
         { a: 4, base: 5, rhs: 1200, ratio: 300 },
         { a: 3, base: 8, rhs: 1500, ratio: 500 },
         { a: 2, base: 9, rhs: 1400, ratio: 700 }
-      ];
-      const q1b = pickRandom(q1b_options);
+      ]);
       const q1b_val = logBase(q1b.base, q1b.ratio);
 
-      // 1c: x^n = m (avoid x^3 = 50)
-      const q1c_options = [
+      const q1c = pickRandom([
         { n: 3, rhs: 40 },
         { n: 4, rhs: 30 },
         { n: 5, rhs: 60 },
         { n: 3, rhs: 75 },
         { n: 4, rhs: 65 }
-      ];
-      const q1c = pickRandom(q1c_options);
+      ]);
       const q1c_val = Math.pow(q1c.rhs, 1 / q1c.n);
 
-      // --- UPPGIFT 2 (Original: Erlinda, 10 000 kr, 1,25 % ränta, fördubblas) ---
-      const q2_scenarios = [
+      // --- UPPGIFT 2 ---
+      const q2 = pickRandom([
         { name: 'Amir', pron: 'han', start: 15000, rate: 1.45, ff: '1,0145', wrongFf1: '0,0145', wrongFf2: '1,45', target: 30000, multWord: 'fördubblas' },
         { name: 'Selma', pron: 'hon', start: 25000, rate: 1.8, ff: '1,018', wrongFf1: '0,018', wrongFf2: '1,18', target: 50000, multWord: 'fördubblas' },
         { name: 'Liam', pron: 'han', start: 12000, rate: 2.35, ff: '1,0235', wrongFf1: '0,0235', wrongFf2: '1,235', target: 36000, multWord: 'tredubblas' },
         { name: 'Nora', pron: 'hon', start: 18000, rate: 1.65, ff: '1,0165', wrongFf1: '0,0165', wrongFf2: '1,165', target: 36000, multWord: 'fördubblas' }
-      ];
-      const q2 = pickRandom(q2_scenarios);
+      ]);
       const q2_choices = [
-        {
-          id: 'A',
-          html: `$${formatSvNumber(q2.target)} \\cdot ${q2.wrongFf2}^x = ${formatSvNumber(q2.start)}$`,
-          correct: false
-        },
-        {
-          id: 'B',
-          html: `$${formatSvNumber(q2.start)} \\cdot ${q2.ff}^x = ${formatSvNumber(q2.target)}$`,
-          correct: true
-        },
-        {
-          id: 'C',
-          html: `$${formatSvNumber(q2.start)} \\cdot ${q2.wrongFf1}^x = ${formatSvNumber(q2.target)}$`,
-          correct: false
-        },
-        {
-          id: 'D',
-          html: `$${formatSvNumber(q2.start)} \\cdot x^{${q2.rate.toString().replace('.', ',')}} = ${formatSvNumber(q2.target)}$`,
-          correct: false
-        }
+        { id: 'A', html: `$${formatSvNumber(q2.target)} \\cdot ${q2.wrongFf2}^x = ${formatSvNumber(q2.start)}$`, correct: false },
+        { id: 'B', html: `$${formatSvNumber(q2.start)} \\cdot ${q2.ff}^x = ${formatSvNumber(q2.target)}$`, correct: true },
+        { id: 'C', html: `$${formatSvNumber(q2.start)} \\cdot ${q2.wrongFf1}^x = ${formatSvNumber(q2.target)}$`, correct: false },
+        { id: 'D', html: `$${formatSvNumber(q2.start)} \\cdot x^{${q2.rate.toString().replace('.', ',')}} = ${formatSvNumber(q2.target)}$`, correct: false }
       ];
 
-      // --- UPPGIFT 3 (Original: lg 544 mellan 2 och 3) ---
-      const q3_scenarios = [
+      // --- UPPGIFT 3 ---
+      const q3 = pickRandom([
         { num: 6850, lowExp: 3, highExp: 4, lowPow: 1000, highPow: 10000 },
         { num: 432, lowExp: 2, highExp: 3, lowPow: 100, highPow: 1000 },
         { num: 74, lowExp: 1, highExp: 2, lowPow: 10, highPow: 100 },
         { num: 42500, lowExp: 4, highExp: 5, lowPow: 10000, highPow: 100000 }
+      ]);
+      const q3_choices = [
+        { id: 'A', html: `Mellan $${q3.lowExp - 1}$ och $${q3.lowExp}$`, correct: false },
+        { id: 'B', html: `Mellan $${q3.lowExp}$ och $${q3.highExp}$`, correct: true },
+        { id: 'C', html: `Mellan $${q3.highExp}$ och $${q3.highExp + 1}$`, correct: false },
+        { id: 'D', html: `Mellan $${q3.lowPow}$ och $${q3.highPow}$`, correct: false }
       ];
-      const q3 = pickRandom(q3_scenarios);
 
-      // --- UPPGIFT 4 (Original: 4a: lg 100 - lg 10000, 4b: 5*lg 1000 - 3*lg 0,01 + 10^(lg 7)) ---
-      const q4a_options = [
+      // --- UPPGIFT 4 ---
+      const q4a = pickRandom([
         { a: 1000, lgA: 3, b: 100000, lgB: 5, ans: -2 },
         { a: 10, lgA: 1, b: 10000, lgB: 4, ans: -3 },
         { a: 10000, lgA: 4, b: 100, lgB: 2, ans: 2 },
         { a: 100, lgA: 2, b: 100000, lgB: 5, ans: -3 }
-      ];
-      const q4a = pickRandom(q4a_options);
-
-      const q4b_options = [
+      ]);
+      const q4b = pickRandom([
         { c1: 4, p1: '100', lg1: 2, c2: 2, p2: '0,001', lg2: -3, k: 8, ans: 4 * 2 - 2 * (-3) + 8 },
         { c1: 3, p1: '10\\,000', lg1: 4, c2: 4, p2: '0,1', lg2: -1, k: 9, ans: 3 * 4 - 4 * (-1) + 9 },
         { c1: 6, p1: '100', lg1: 2, c2: 2, p2: '0,01', lg2: -2, k: 5, ans: 6 * 2 - 2 * (-2) + 5 },
         { c1: 2, p1: '1\\,000', lg1: 3, c2: 5, p2: '0,001', lg2: -3, k: 6, ans: 2 * 3 - 5 * (-3) + 6 }
-      ];
-      const q4b = pickRandom(q4b_options);
+      ]);
 
-      // --- UPPGIFT 5 (Original: 5a: lg x = 3, 5b: 3^x * 3^7 = 3^(3x)) ---
-      const q5a_exp = pickRandom([2, 4, 5]); // Not 3
+      // --- UPPGIFT 5 ---
+      const q5a_exp = pickRandom([2, 4, 5]);
       const q5a_ans = Math.pow(10, q5a_exp);
+      const q5b = pickRandom([
+        { base: 4, k: 6, m: 3, ans: 3 },
+        { base: 5, k: 12, m: 3, ans: 6 },
+        { base: 2, k: 15, m: 6, ans: 3 },
+        { base: 6, k: 8, m: 5, ans: 2 }
+      ]);
 
-      const q5b_options = [
-        { base: 4, k: 6, m: 3, ans: 3 },    // 4^x * 4^6 = 4^(3x) => x + 6 = 3x => 2x = 6 => x = 3
-        { base: 5, k: 12, m: 3, ans: 6 },   // 5^x * 5^12 = 5^(3x) => x = 6
-        { base: 2, k: 15, m: 6, ans: 3 },   // 2^x * 2^15 = 2^(6x) => x = 3
-        { base: 6, k: 8, m: 5, ans: 2 }     // 6^x * 6^8 = 6^(5x) => x = 2
-      ];
-      const q5b = pickRandom(q5b_options);
-
-      // --- UPPGIFT 6 (Original: lg (-1) odefinierad) ---
-      const q6_options = [
+      // --- UPPGIFT 6 ---
+      const q6 = pickRandom([
         { exprTex: '\\lg(-5)', baseTex: '10', neg: -5, exPowTex: '10^{-1} = 0,1' },
         { exprTex: '\\log_4(-3)', baseTex: '4', neg: -3, exPowTex: '4^{-1} = 0,25' },
         { exprTex: '\\lg(-8)', baseTex: '10', neg: -8, exPowTex: '10^{-2} = 0,01' },
         { exprTex: '\\log_5(-2)', baseTex: '5', neg: -2, exPowTex: '5^{-1} = 0,2' }
+      ]);
+      const q6_choices = [
+        { id: 'A', html: `Eftersom det inte finns något reellt tal $x$ sådant att $${q6.baseTex}^x = ${q6.neg}$ (en potens med positiv bas är alltid positiv).`, correct: true },
+        { id: 'B', html: `Eftersom basen $${q6.baseTex}$ inte är delbar med $${Math.abs(q6.neg)}$.`, correct: false },
+        { id: 'C', html: `Eftersom negativa tal alltid ger ett negativt svar (${q6.neg}), vilket inte är tillåtet.`, correct: false },
+        { id: 'D', html: `Eftersom logaritmer endast är definierade för heltal större än $1$.`, correct: false }
       ];
-      const q6 = pickRandom(q6_options);
 
-      // --- UPPGIFT 7 (Original: 2 <= lg x <= 4) ---
-      const q7_scenarios = [
+      // --- UPPGIFT 7 ---
+      const q7 = pickRandom([
         {
           lowExp: 1, highExp: 3, lowVal: 10, highVal: 1000,
           options: [
@@ -531,71 +517,181 @@
             { id: 'o7', label: '$x = 125$', val: 125, correct: true }
           ]
         }
-      ];
-      const q7 = pickRandom(q7_scenarios);
+      ]);
 
-      // --- UPPGIFT 8 (Original: Beräkna 10^(-x) om lg x = 0) ---
-      const q8_options = [
+      // --- UPPGIFT 8 ---
+      const q8 = pickRandom([
         { exprTex: '10^{2-x}', lgX: 0, xVal: 1, ans: 10, ansText: '10^1 = 10', stepTex: '10^{2-1} = 10^1 = 10' },
         { exprTex: '10^{-x}', lgX: -1, xVal: 0.1, ans: Math.pow(10, -0.1), ansText: '10^{-0,1}', stepTex: '10^{-0,1}' },
         { exprTex: '4^{-x}', lgX: 0, xVal: 1, ans: 0.25, ansText: '0,25 \\text{ eller } \\frac{1}{4}', stepTex: '4^{-1} = \\frac{1}{4} = 0,25' },
         { exprTex: '5^{-x}', lgX: 0, xVal: 1, ans: 0.2, ansText: '0,2 \\text{ eller } \\frac{1}{5}', stepTex: '5^{-1} = \\frac{1}{5} = 0,2' }
-      ];
-      const q8 = pickRandom(q8_options);
+      ]);
 
-      // --- UPPGIFT 9 (Original: 100 mg koffein, minskar med 13 % per timme) ---
-      const q9_options = [
-        { subst: 'ett läkemedel', mg: 120, decPct: 16, ff: '0,84', ffNum: 0.84 },
-        { subst: 'koffein', mg: 85, decPct: 18, ff: '0,82', ffNum: 0.82 },
-        { subst: 'ett läkemedel', mg: 150, decPct: 14, ff: '0,86', ffNum: 0.86 },
-        { subst: 'koffein', mg: 90, decPct: 21, ff: '0,79', ffNum: 0.79 }
-      ];
-      const q9 = pickRandom(q9_options);
-      const q9_ans = logBase(q9.ffNum, 0.5);
+      // --- UPPGIFT 9 (a, b, c) ---
+      const img1_1a = pickRandom([
+        { exp: 7, rhs: 11 },
+        { exp: 5, rhs: 19 },
+        { exp: 6, rhs: 23 },
+        { exp: 8, rhs: 15 }
+      ]);
+      const img1_1a_val = Math.pow(img1_1a.rhs, 1 / img1_1a.exp);
 
-      // --- UPPGIFT 10 (Original: 20 000 kr, 5 år, 56 720 kr) ---
-      const q10_options = [
-        { start: 25000, years: 6, end: 54300 },
-        { start: 30000, years: 4, end: 58200 },
-        { start: 15000, years: 7, end: 41800 },
-        { start: 40000, years: 5, end: 88500 }
-      ];
-      const q10 = pickRandom(q10_options);
-      const q10_ff = Math.pow(q10.end / q10.start, 1 / q10.years);
-      const q10_pct = (q10_ff - 1) * 100;
+      const img1_1b = pickRandom([
+        { rhs: 50 },
+        { rhs: 75 },
+        { rhs: 320 },
+        { rhs: 45 }
+      ]);
+      const img1_1b_val = Math.log10(img1_1b.rhs);
 
-      // --- UPPGIFT 11 (Original: Hanna, 6000 kr, 10 år, 7680 kr, fördubblas) ---
-      const q11_options = [
-        { name: 'Lukas', start: 8000, years: 8, end: 10950, mult: 2, multWord: 'fördubblats' },
-        { name: 'Elin', start: 5000, years: 6, end: 6420, mult: 2, multWord: 'fördubblats' },
-        { name: 'Oscar', start: 9000, years: 12, end: 13850, mult: 2, multWord: 'fördubblats' },
-        { name: 'Maya', start: 7500, years: 9, end: 10600, mult: 3, multWord: 'tredubblats' }
-      ];
-      const q11 = pickRandom(q11_options);
-      const q11_ff = Math.pow(q11.end / q11.start, 1 / q11.years);
-      const q11_targetYears = logBase(q11_ff, q11.mult);
+      const img1_1c = pickRandom([
+        { add: 90, base: 2, rhs: 120, diff: 30 },
+        { add: 40, base: 3, rhs: 65, diff: 25 },
+        { add: 75, base: 5, rhs: 115, diff: 40 },
+        { add: 60, base: 2, rhs: 110, diff: 50 }
+      ]);
+      const img1_1c_val = logBase(img1_1c.base, img1_1c.diff);
 
-      const standardMathToolbar = [
-        { label: 'log_b( )', insert: 'log_(' },
-        { label: 'lg( )', insert: 'lg(' },
-        { label: '^( )', insert: '^(' },
-        { label: 'rot( , )', insert: 'rot(' },
-        { label: '/', insert: '/' }
+      // --- UPPGIFT 10 ---
+      const img1_2 = pickRandom([
+        { num: 7, dec: '0,84509804' },
+        { num: 3, dec: '0,47712125' },
+        { num: 12, dec: '1,07918125' },
+        { num: 5, dec: '0,69897000' }
+      ]);
+      const img1_2_choices = [
+        {
+          id: 'A',
+          html: `Vilken exponent talet $10$ ska upphöjas till för att bli $${img1_2.num}$, dvs. att $10^{${img1_2.dec}} \\approx ${img1_2.num}$.`,
+          correct: true
+        },
+        {
+          id: 'B',
+          html: `Vilket värde man får om man beräknar $${img1_2.num}^{10}$ och delar med $10$.`,
+          correct: false
+        },
+        {
+          id: 'C',
+          html: `Vilken exponent talet $${img1_2.num}$ ska upphöjas till för att bli $10$, dvs. att $${img1_2.num}^{${img1_2.dec}} \\approx 10$.`,
+          correct: false
+        },
+        {
+          id: 'D',
+          html: `Kvoten $\\frac{${img1_2.num}}{10}$ avrundad till åtta decimaler.`,
+          correct: false
+        }
       ];
+
+      // --- UPPGIFT 11 (a, b) ---
+      const img1_3a = pickRandom([
+        { coeff: 2, sub: 3, rhs: 5, lgVal: 4, ans: 10000 },
+        { coeff: 3, sub: 4, rhs: 5, lgVal: 3, ans: 1000 },
+        { coeff: 2, sub: 1, rhs: 3, lgVal: 2, ans: 100 },
+        { coeff: 4, sub: 5, rhs: 3, lgVal: 2, ans: 100 }
+      ]);
+
+      const img1_3b = pickRandom([
+        { mult: 2, expCoeff: 3, rhs: 90, ratio: 45 },
+        { mult: 4, expCoeff: 2, rhs: 140, ratio: 35 },
+        { mult: 5, expCoeff: 4, rhs: 300, ratio: 60 },
+        { mult: 3, expCoeff: 2, rhs: 75, ratio: 25 }
+      ]);
+      const img1_3b_val = Math.log10(img1_3b.ratio) / img1_3b.expCoeff;
+
+      // --- UPPGIFT 12 ---
+      const img1_4 = pickRandom([
+        { base: 3, lgRhs: 2, pow10: 100 },
+        { base: 2, lgRhs: 2, pow10: 100 },
+        { base: 5, lgRhs: 3, pow10: 1000 },
+        { base: 4, lgRhs: 2, pow10: 100 }
+      ]);
+      const img1_4_terms = Array(img1_4.base).fill(`${img1_4.base}^x`).join(' + ');
+      const img1_4_val = logBase(img1_4.base, img1_4.pow10) - 1;
+
+      // --- UPPGIFT 13 ---
+      const img1_5_pool = pickRandom([
+        [
+          { id: 't1', tex: '\\lg 1000', plain: 'lg 1000', val: 3, approx: '3' },
+          { id: 't2', tex: '\\log_2 16', plain: 'log_2(16)', val: 4, approx: '4' },
+          { id: 't3', tex: '\\sqrt[3]{8}', plain: '3:e roten ur 8', val: 2, approx: '2' },
+          { id: 't4', tex: '\\lg \\frac{1}{10}', plain: 'lg(1/10)', val: -1, approx: '-1' },
+          { id: 't5', tex: '\\lg 1', plain: 'lg 1', val: 0, approx: '0' }
+        ],
+        [
+          { id: 't1', tex: '\\lg 100', plain: 'lg 100', val: 2, approx: '2' },
+          { id: 't2', tex: '\\log_3 27', plain: 'log_3(27)', val: 3, approx: '3' },
+          { id: 't3', tex: '\\sqrt[3]{64}', plain: '3:e roten ur 64', val: 4, approx: '4' },
+          { id: 't4', tex: '\\lg 0,01', plain: 'lg 0,01', val: -2, approx: '-2' },
+          { id: 't5', tex: '\\lg 10', plain: 'lg 10', val: 1, approx: '1' }
+        ],
+        [
+          { id: 't1', tex: '\\log_2 32', plain: 'log_2(32)', val: 5, approx: '5' },
+          { id: 't2', tex: '\\lg 10\\,000', plain: 'lg 10 000', val: 4, approx: '4' },
+          { id: 't3', tex: '\\sqrt[4]{81}', plain: '4:e roten ur 81', val: 3, approx: '3' },
+          { id: 't4', tex: '\\lg 1', plain: 'lg 1', val: 0, approx: '0' },
+          { id: 't5', tex: '\\lg \\frac{1}{100}', plain: 'lg(1/100)', val: -2, approx: '-2' }
+        ]
+      ]);
+      const img1_5_sorted = [...img1_5_pool].sort((a, b) => b.val - a.val);
+      const img1_5_shuffled = shuffleArray(img1_5_pool);
+
+      // =========================================================================
+      // DEL B: UPPGIFT 14 – 17
+      // =========================================================================
+
+      // --- UPPGIFT 14 (a, b, c) ---
+      const img2_6 = pickRandom([
+        { names: 'Agnes och Ken', start: 2000000, pct: 8, ff: '1,08', ffDot: 1.08, target: 3000000 },
+        { names: 'Sara och Noah', start: 2400000, pct: 6, ff: '1,06', ffDot: 1.06, target: 3500000 },
+        { names: 'Filip och Astrid', start: 1800000, pct: 7, ff: '1,07', ffDot: 1.07, target: 2800000 },
+        { names: 'Leo och Freja', start: 2500000, pct: 5, ff: '1,05', ffDot: 1.05, target: 4000000 }
+      ]);
+      const img2_6b_years = logBase(img2_6.ffDot, img2_6.target / img2_6.start);
+
+      // --- UPPGIFT 15 ---
+      const img2_7 = pickRandom([
+        { start: 87, end: 103, days: 5 },
+        { start: 120, end: 148, days: 5 },
+        { start: 64, end: 79, days: 5 },
+        { start: 145, end: 176, days: 5 }
+      ]);
+      const img2_7_ff = Math.pow(img2_7.end / img2_7.start, 1 / img2_7.days);
+      const img2_7_pct = (img2_7_ff - 1) * 100;
+
+      // --- UPPGIFT 16 ---
+      const img2_8 = pickRandom([
+        { y1: 2008, n1: 29800, y2: 2019, n2: 22400, target: 10000 },
+        { y1: 2010, n1: 28500, y2: 2020, n2: 21800, target: 10000 },
+        { y1: 2006, n1: 31200, y2: 2018, n2: 23100, target: 12000 },
+        { y1: 2009, n1: 27600, y2: 2021, n2: 19900, target: 9000 }
+      ]);
+      const img2_8_dt = img2_8.y2 - img2_8.y1;
+      const img2_8_ff = Math.pow(img2_8.n2 / img2_8.n1, 1 / img2_8_dt);
+      const img2_8_yearsFromY1 = logBase(img2_8_ff, img2_8.target / img2_8.n1);
+      const img2_8_exactYear = img2_8.y1 + img2_8_yearsFromY1;
+      const img2_8_roundYear = Math.round(img2_8_exactYear);
+
+      // --- UPPGIFT 17 ---
+      const img2_9 = pickRandom([
+        { y1: 2015, y2: 2020, ratio: 10, aliFactor: 0.5, aliDesc: 'hälften', veraFactor: 2, veraDesc: 'dubblerat' },
+        { y1: 2014, y2: 2020, ratio: 8, aliFactor: 0.5, aliDesc: 'hälften', veraFactor: 2, veraDesc: 'dubblerat' },
+        { y1: 2016, y2: 2021, ratio: 12, aliFactor: 0.6, aliDesc: '$60\\,\\%$', veraFactor: 2, veraDesc: 'dubblerat' },
+        { y1: 2012, y2: 2018, ratio: 9, aliFactor: 0.5, aliDesc: 'hälften', veraFactor: 1.8, veraDesc: 'ökat med $80\\,\\%$' }
+      ]);
+      const img2_9_dt = img2_9.y2 - img2_9.y1;
+      const img2_9_ffA = Math.pow(img2_9.aliFactor, 1 / img2_9_dt);
+      const img2_9_ffV = Math.pow(img2_9.veraFactor, 1 / img2_9_dt);
+      const img2_9_t = logBase(img2_9_ffV / img2_9_ffA, img2_9.ratio);
+      const img2_9_exactYear = img2_9.y1 + img2_9_t;
+      const img2_9_roundYear = Math.round(img2_9_exactYear);
 
       return [
         // 1a
         {
-          id: '1a',
-          part: 'A',
-          qNum: '1a',
+          id: '1a', part: 'A', qNum: '1a',
           title: 'Uppgift 1 a) — Lös ekvationen, svara exakt',
-          pointsLabel: '(1/0/0)',
-          ePts: 1,
-          cPts: 0,
-          type: 'math',
-          toolbarButtons: standardMathToolbar,
-          placeholder: 'Skriv ditt svar här...',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
           promptHtml: `<p class="text-slate-800">Lös ekvationen, svara exakt:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$\\lg x = ${q1a_exp}$</div>`,
           check: (input) => {
@@ -612,181 +708,129 @@
         },
         // 1b
         {
-          id: '1b',
-          part: 'A',
-          qNum: '1b',
+          id: '1b', part: 'A', qNum: '1b',
           title: 'Uppgift 1 b) — Lös exponentialekvationen exakt',
-          pointsLabel: '(1/0/0)',
-          ePts: 1,
-          cPts: 0,
-          type: 'math',
-          toolbarButtons: standardMathToolbar,
-          placeholder: 'Skriv ditt svar här...',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. log_4(200) eller lg(200)/lg(4)',
           promptHtml: `<p class="text-slate-800">Lös ekvationen, svara exakt:</p>
-            <div class="mt-2 text-lg font-semibold text-slate-900">$${q1b.a} \\cdot ${q1b.base}^x = ${formatSvNumber(q1b.rhs)}$</div>`,
+            <div class="mt-2 text-lg font-semibold text-slate-900">$${q1b.a} \\cdot ${q1b.base}^x = ${q1b.rhs}$</div>`,
           check: (input) => {
             const val = safeEvalMath(input);
             return !isNaN(val) && Math.abs(val - q1b_val) < 1e-6;
           },
-          hint1: `Börja med att isolera potensen $${q1b.base}^x$ genom att dividera båda leden med $${q1b.a}$. Använd sedan definitionen av logaritm med bas $b$: $b^x = y \\iff x = \\log_b(y)$.`,
-          hint2: `Division med $${q1b.a}$ ger $${q1b.base}^x = ${q1b.ratio}$. Eftersom basen är $${q1b.base}$ blir exponenten $x = \\log_{${q1b.base}}(${q1b.ratio})$.`,
+          hint1: `Börja med att isolera potensen $${q1b.base}^x$ genom att dividera båda led med $${q1b.a}$.`,
+          hint2: `Du får $${q1b.base}^x = ${q1b.ratio}$. Använd logaritmen med bas $${q1b.base}$ (eller logaritmera båda led med $\\lg$).`,
           solutionHtml: `
-            <p>1. Dividera båda leden med $${q1b.a}$ för att få potensen ensam:</p>
-            <p class="ml-3">$${q1b.base}^x = \\frac{${formatSvNumber(q1b.rhs)}}{${q1b.a}} = ${q1b.ratio}$</p>
-            <p class="mt-1">2. Använd definitionen av logaritm med bas $${q1b.base}$ ($b^x = y \\iff x = \\log_b(y)$):</p>
-            <p class="ml-3">$x = \\log_{${q1b.base}}(${q1b.ratio})$</p>
-            <p class="mt-1 text-xs text-slate-600">(Med basbyte till tiologaritm kan svaret även skrivas som $x = \\frac{\\lg ${q1b.ratio}}{\\lg ${q1b.base}}$.)</p>
-            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = \\log_{${q1b.base}}(${q1b.ratio})$</p>
+            <p>Dividera båda led med $${q1b.a}$:</p>
+            <p class="mt-1">$${q1b.base}^x = \\frac{${q1b.rhs}}{${q1b.a}} = ${q1b.ratio}$</p>
+            <p class="mt-1">Använd definitionen av logaritmer eller tiologaritmen:</p>
+            <p class="mt-1">$x = \\log_{${q1b.base}}(${q1b.ratio}) = \\frac{\\lg ${q1b.ratio}}{\\lg ${q1b.base}}$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = \\log_{${q1b.base}}(${q1b.ratio})$ (eller $\\frac{\\lg ${q1b.ratio}}{\\lg ${q1b.base}}$)</p>
           `
         },
         // 1c
         {
-          id: '1c',
-          part: 'A',
-          qNum: '1c',
+          id: '1c', part: 'A', qNum: '1c',
           title: 'Uppgift 1 c) — Lös potensekvationen exakt',
-          pointsLabel: '(1/0/0)',
-          ePts: 1,
-          cPts: 0,
-          type: 'math',
-          toolbarButtons: standardMathToolbar,
-          placeholder: 'Skriv ditt svar här...',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. 40^(1/3) eller rot(3, 40)',
           promptHtml: `<p class="text-slate-800">Lös ekvationen, svara exakt:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$x^{${q1c.n}} = ${q1c.rhs}$</div>`,
           check: (input) => {
             const val = safeEvalMath(input);
             return !isNaN(val) && Math.abs(val - q1c_val) < 1e-6;
           },
-          hint1: `Detta är en <strong>potensekvation</strong> (variabeln $x$ står i basen). Vilken operation är motsatsen till att upphöja till $${q1c.n}$?`,
-          hint2: `Upphöj båda leden till $\\frac{1}{${q1c.n}}$ (eller ta $${q1c.n}$:e roten ur båda leden: $\\sqrt[${q1c.n}]{${q1c.rhs}}$). ${q1c.n % 2 === 0 ? 'Eftersom exponenten är jämn finns både en positiv och en negativ rot ($\\pm$), men i svarsrutan räcker det positiva värdet.' : 'Eftersom exponenten är udda finns exakt en reell rot.'}`,
+          hint1: `Detta är en potensekvation där variabeln $x$ sitter i basen och exponenten är $${q1c.n}$.`,
+          hint2: `Ta $${q1c.n}$:te roten ur båda led, eller upphöj båda led till $\\frac{1}{${q1c.n}}$.`,
           solutionHtml: `
-            <p>Vi löser potensekvationen genom att ta $${q1c.n}$:e roten ur båda leden (eller upphöja båda leden till $\\frac{1}{${q1c.n}}$):</p>
-            <p class="mt-1">$x^{${q1c.n}} = ${q1c.rhs} \\implies x = ${q1c.n % 2 === 0 ? '\\pm' : ''}\\sqrt[${q1c.n}]{${q1c.rhs}} = ${q1c.n % 2 === 0 ? '\\pm' : ''}${q1c.rhs}^{1/${q1c.n}}$</p>
-            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = ${q1c.n % 2 === 0 ? '\\pm' : ''}\\sqrt[${q1c.n}]{${q1c.rhs}}$ (eller $${q1c.n % 2 === 0 ? '\\pm' : ''}${q1c.rhs}^{1/${q1c.n}}$)</p>
+            <p>Upphöj båda led till $\\frac{1}{${q1c.n}}$ (eller dra $${q1c.n}$:te roten ur båda led):</p>
+            <p class="mt-1">$x = ${q1c.rhs}^{1/${q1c.n}} = \\sqrt[${q1c.n}]{${q1c.rhs}}$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = ${q1c.rhs}^{1/${q1c.n}}$ (eller $\\sqrt[${q1c.n}]{${q1c.rhs}}$)</p>
           `
         },
         // 2
         {
-          id: '2',
-          part: 'A',
-          qNum: '2',
-          title: 'Uppgift 2 — Förändringsfaktor och sparmål',
-          pointsLabel: '(1/0/0)',
-          ePts: 1,
-          cPts: 0,
-          type: 'radio',
+          id: '2', part: 'A', qNum: '2',
+          title: 'Uppgift 2 — Teckna ekvation för sparande',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'single-choice',
           choices: q2_choices,
-          promptHtml: `<p class="text-slate-800 leading-relaxed">${q2.name} sätter in $${formatSvNumber(q2.start)}$ kronor på ett sparkonto med $${q2.rate.toString().replace('.', ',')}\\,\\%$ årsränta. Vilken av följande ekvationer ska ${q2.name} lösa om ${q2.pron} vill ta reda på hur många år det tar innan pengarna ${q2.multWord}?</p>`,
-          hint1: `Använd exponentialmodellen $y = C \\cdot a^x$, där $C$ är startvärdet, $a$ är den årliga förändringsfaktorn och $y$ är det nya beloppet.`,
-          hint2: `En ökning med $${q2.rate.toString().replace('.', ',')}\\,\\%$ ger förändringsfaktorn $1 + \\frac{${q2.rate.toString().replace('.', ',')}}{100} = ${q2.ff}$. När $${formatSvNumber(q2.start)}$ kr ${q2.multWord} blir slutbeloppet $${formatSvNumber(q2.target)}$ kr.`,
+          promptHtml: `<p class="text-slate-800">${q2.name} sätter in $${formatSvNumber(q2.start)}\\text{ kr}$ på ett sparkonto med årsräntan $${q2.rate.toString().replace('.', ',')}\\,\\%$. Vilken ekvation kan ${q2.pron} ställa upp för att beräkna efter hur många år $x$ pengarna har ${q2.multWord}?</p>`,
+          hint1: `Använd modellen för exponentiell förändring: $y = C \\cdot a^x$, där $C$ är startvärdet och $a$ är förändringsfaktorn.`,
+          hint2: `En ökning med $${q2.rate.toString().replace('.', ',')}\\,\\%$ ger förändringsfaktorn $a = 1 + \\frac{${q2.rate.toString().replace('.', ',')}}{100} = ${q2.ff}$. Slutvärdet är $${formatSvNumber(q2.target)}\\text{ kr}$.`,
           solutionHtml: `
-            <p>Startvärdet är $C = ${formatSvNumber(q2.start)}$ kr. När beloppet ${q2.multWord} blir det nya värdet $y = ${formatSvNumber(q2.target)}$ kr.</p>
-            <p class="mt-1">Årsräntan $${q2.rate.toString().replace('.', ',')}\\,\\%$ motsvarar förändringsfaktorn $a = ${q2.ff}$.</p>
-            <p class="mt-1 font-semibold text-emerald-800">Rätt ekvation: $${formatSvNumber(q2.start)} \\cdot ${q2.ff}^x = ${formatSvNumber(q2.target)}$</p>
+            <p>Startvärdet är $C = ${formatSvNumber(q2.start)}$, slutvärdet är $y = ${formatSvNumber(q2.target)}$ och den årliga förändringsfaktorn är $a = 1 + ${q2.rate / 100} = ${q2.ff}$.</p>
+            <p class="mt-1 font-semibold text-emerald-800">Rätt alternativ: $${formatSvNumber(q2.start)} \\cdot ${q2.ff}^x = ${formatSvNumber(q2.target)}$</p>
           `
         },
         // 3
         {
-          id: '3',
-          part: 'A',
-          qNum: '3',
-          title: 'Uppgift 3 — Resonemang utan miniräknare',
-          pointsLabel: '(1/0/0)',
-          ePts: 1,
-          cPts: 0,
-          type: 'text',
-          placeholder: 'Skriv din förklaring med egna ord här...',
-          promptHtml: `<p class="text-slate-800 leading-relaxed">Förklara, utan att använda räknare, hur man kan veta att $\\lg ${formatSvNumber(q3.num)}$ är ett tal som ligger mellan $${q3.lowExp}$ och $${q3.highExp}$.</p>`,
-          hint1: `Jämför talet $${formatSvNumber(q3.num)}$ med de närmaste tiopotenserna nedanför och ovanför (alltså $10^{${q3.lowExp}}$ och $10^{${q3.highExp}}$).`,
-          hint2: `Eftersom $\\lg ${formatSvNumber(q3.lowPow)} = ${q3.lowExp}$ och $\\lg ${formatSvNumber(q3.highPow)} = ${q3.highExp}$, och talet $${formatSvNumber(q3.num)}$ ligger mellan $${formatSvNumber(q3.lowPow)}$ och $${formatSvNumber(q3.highPow)}$, måste dess tiologaritm ligga mellan $${q3.lowExp}$ och $${q3.highExp}$.`,
-          rubricItems: [
-            `Jag har visat att $\\lg ${formatSvNumber(q3.lowPow)} = ${q3.lowExp}$ (eftersom $10^{${q3.lowExp}} = ${formatSvNumber(q3.lowPow)}$)`,
-            `Jag har visat att $\\lg ${formatSvNumber(q3.highPow)} = ${q3.highExp}$ (eftersom $10^{${q3.highExp}} = ${formatSvNumber(q3.highPow)}$)`,
-            `Jag har dragit slutsatsen att eftersom $${formatSvNumber(q3.lowPow)} < ${formatSvNumber(q3.num)} < ${formatSvNumber(q3.highPow)}$ måste $${q3.lowExp} < \\lg ${formatSvNumber(q3.num)} < ${q3.highExp}$`
-          ],
+          id: '3', part: 'A', qNum: '3',
+          title: 'Uppgift 3 — Uppskatta tiologaritm mellan två heltal',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'single-choice',
+          choices: q3_choices,
+          promptHtml: `<p class="text-slate-800">Mellan vilka två på varandra följande heltal ligger talet $\\lg ${formatSvNumber(q3.num)}$?</p>`,
+          hint1: `Jämför talet $${formatSvNumber(q3.num)}$ med två tiopotenser ($10^1 = 10$, $10^2 = 100$, $10^3 = 1\\,000$, osv.).`,
+          hint2: `Eftersom $${formatSvNumber(q3.lowPow)} < ${formatSvNumber(q3.num)} < ${formatSvNumber(q3.highPow)}$ gäller att $10^{${q3.lowExp}} < ${formatSvNumber(q3.num)} < 10^{${q3.highExp}}$.`,
           solutionHtml: `
-            <p><strong>Exempel på fullgod förklaring (E-nivå):</strong></p>
-            <p class="mt-1">Vi vet att $10^{${q3.lowExp}} = ${formatSvNumber(q3.lowPow)}$, vilket betyder att $\\lg ${formatSvNumber(q3.lowPow)} = ${q3.lowExp}$.</p>
-            <p class="mt-1">Vi vet också att $10^{${q3.highExp}} = ${formatSvNumber(q3.highPow)}$, vilket betyder att $\\lg ${formatSvNumber(q3.highPow)} = ${q3.highExp}$.</p>
-            <p class="mt-1">Eftersom $${formatSvNumber(q3.lowPow)} < ${formatSvNumber(q3.num)} < ${formatSvNumber(q3.highPow)}$ (och logaritmfunktionen är strängt växande) måste $\\lg ${formatSvNumber(q3.num)}$ ligga mellan $${q3.lowExp}$ och $${q3.highExp}$.</p>
+            <p>Vi har att $10^{${q3.lowExp}} = ${formatSvNumber(q3.lowPow)}$ och $10^{${q3.highExp}} = ${formatSvNumber(q3.highPow)}$.</p>
+            <p class="mt-1">Eftersom $${formatSvNumber(q3.lowPow)} < ${formatSvNumber(q3.num)} < ${formatSvNumber(q3.highPow)}$ ligger $\\lg ${formatSvNumber(q3.num)}$ mellan $${q3.lowExp}$ och $${q3.highExp}$.</p>
+            <p class="mt-1 font-semibold text-emerald-800">Rätt alternativ: Mellan $${q3.lowExp}$ och $${q3.highExp}$</p>
           `
         },
         // 4a
         {
-          id: '4a',
-          part: 'A',
-          qNum: '4a',
-          title: 'Uppgift 4 a) — Beräkna logaritmuttryck',
-          pointsLabel: '(1/0/0)',
-          ePts: 1,
-          cPts: 0,
-          type: 'math',
-          toolbarButtons: standardMathToolbar,
-          placeholder: 'Skriv ditt svar här...',
-          promptHtml: `<p class="text-slate-800">Beräkna:</p>
+          id: '4a', part: 'A', qNum: '4a',
+          title: 'Uppgift 4 a) — Beräkna logaritmuttrycket',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
+          promptHtml: `<p class="text-slate-800">Beräkna utan digitala verktyg:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$\\lg ${formatSvNumber(q4a.a)} - \\lg ${formatSvNumber(q4a.b)}$</div>`,
           check: (input) => {
             const val = safeEvalMath(input);
             return !isNaN(val) && Math.abs(val - q4a.ans) < 1e-9;
           },
-          hint1: `Skriv om talen $${formatSvNumber(q4a.a)}$ och $${formatSvNumber(q4a.b)}$ som tiopotenser ($10^n$) och räkna ut varje logaritm för sig.`,
-          hint2: `$\\lg ${formatSvNumber(q4a.a)} = \\lg(10^{${q4a.lgA}}) = ${q4a.lgA}$ och $\\lg ${formatSvNumber(q4a.b)} = \\lg(10^{${q4a.lgB}}) = ${q4a.lgB}$. Beräkna sedan differensen $${q4a.lgA} - ${q4a.lgB}$.`,
+          hint1: `Skriv om talen $${formatSvNumber(q4a.a)}$ och $${formatSvNumber(q4a.b)}$ som tiopotenser ($10^n$).`,
+          hint2: `$\\lg ${formatSvNumber(q4a.a)} = ${q4a.lgA}$ och $\\lg ${formatSvNumber(q4a.b)} = ${q4a.lgB}$. Subtrahera därefter värdena.`,
           solutionHtml: `
-            <p>$\\lg ${formatSvNumber(q4a.a)} = ${q4a.lgA}$ (eftersom $10^{${q4a.lgA}} = ${formatSvNumber(q4a.a)}$)</p>
-            <p>$\\lg ${formatSvNumber(q4a.b)} = ${q4a.lgB}$ (eftersom $10^{${q4a.lgB}} = ${formatSvNumber(q4a.b)}$)</p>
-            <p class="mt-1 font-semibold text-emerald-800">Svar: $${q4a.lgA} - ${q4a.lgB} = ${q4a.ans}$</p>
+            <p>$\\lg ${formatSvNumber(q4a.a)} - \\lg ${formatSvNumber(q4a.b)} = \\lg(10^{${q4a.lgA}}) - \\lg(10^{${q4a.lgB}}) = ${q4a.lgA} - ${q4a.lgB} = ${q4a.ans}$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $${q4a.ans}$</p>
           `
         },
         // 4b
         {
-          id: '4b',
-          part: 'A',
-          qNum: '4b',
-          title: 'Uppgift 4 b) — Förenkla och beräkna',
-          pointsLabel: '(0/1/0)',
-          ePts: 0,
-          cPts: 1,
-          type: 'math',
-          toolbarButtons: standardMathToolbar,
-          placeholder: 'Skriv ditt svar här...',
-          promptHtml: `<p class="text-slate-800">Beräkna:</p>
-            <div class="mt-2 text-lg font-semibold text-slate-900">$${q4b.c1} \\cdot \\lg ${q4b.p1} - ${q4b.c2} \\cdot \\lg ${q4b.p2} + 10^{\\lg ${q4b.k}}$</div>`,
+          id: '4b', part: 'A', qNum: '4b',
+          title: 'Uppgift 4 b) — Beräkna sammansatt logaritmuttryck',
+          pointsLabel: '(0/2/0)', ePts: 0, cPts: 2, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
+          promptHtml: `<p class="text-slate-800">Beräkna utan digitala verktyg:</p>
+            <div class="mt-2 text-lg font-semibold text-slate-900">$${q4b.c1} \\lg ${q4b.p1} - ${q4b.c2} \\lg ${q4b.p2} + 10^{\\lg ${q4b.k}}$</div>`,
           check: (input) => {
             const val = safeEvalMath(input);
             return !isNaN(val) && Math.abs(val - q4b.ans) < 1e-9;
           },
-          hint1: `Utvärdera de tre termerna var för sig. Kom ihåg att $\\lg ${q4b.p2}$ är ett negativt heltal, och att $10^{\\lg a} = a$.`,
-          hint2: `$\\lg ${q4b.p1} = ${q4b.lg1}$, $\\lg ${q4b.p2} = ${q4b.lg2}$ och $10^{\\lg ${q4b.k}} = ${q4b.k}$. Var noga med tecknen i $-${q4b.c2} \\cdot (${q4b.lg2})$!`,
+          hint1: `Beräkna varje term för sig: skriv $${q4b.p1}$ och $${q4b.p2}$ som tiopotenser och använd att $10^{\\lg a} = a$.`,
+          hint2: `$\\lg ${q4b.p1} = ${q4b.lg1}$, $\\lg ${q4b.p2} = ${q4b.lg2}$ och $10^{\\lg ${q4b.k}} = ${q4b.k}$. Var noga med minustecknen i $-${q4b.c2} \\cdot (${q4b.lg2})$.`,
           solutionHtml: `
-            <p>Vi beräknar varje del:</p>
-            <ul class="list-disc ml-5 mt-1 space-y-0.5">
-              <li>$${q4b.c1} \\cdot \\lg ${q4b.p1} = ${q4b.c1} \\cdot ${q4b.lg1} = ${q4b.c1 * q4b.lg1}$</li>
-              <li>$-${q4b.c2} \\cdot \\lg ${q4b.p2} = -${q4b.c2} \\cdot (${q4b.lg2}) = +${Math.abs(q4b.c2 * q4b.lg2)}$</li>
-              <li>$10^{\\lg ${q4b.k}} = ${q4b.k}$</li>
-            </ul>
-            <p class="mt-1 font-semibold text-emerald-800">Svar: $${q4b.c1 * q4b.lg1} + ${Math.abs(q4b.c2 * q4b.lg2)} + ${q4b.k} = ${q4b.ans}$</p>
+            <p>$${q4b.c1} \\cdot ${q4b.lg1} - ${q4b.c2} \\cdot (${q4b.lg2}) + ${q4b.k} = ${q4b.c1 * q4b.lg1} + ${-q4b.c2 * q4b.lg2} + ${q4b.k} = ${q4b.ans}$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $${q4b.ans}$</p>
           `
         },
         // 5a
         {
-          id: '5a',
-          part: 'A',
-          qNum: '5a',
+          id: '5a', part: 'A', qNum: '5a',
           title: 'Uppgift 5 a) — Lös logaritmekvationen',
-          pointsLabel: '(1/0/0)',
-          ePts: 1,
-          cPts: 0,
-          type: 'math',
-          toolbarButtons: standardMathToolbar,
-          placeholder: 'Skriv ditt svar här...',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
           promptHtml: `<p class="text-slate-800">Lös ekvationen:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$\\lg x = ${q5a_exp}$</div>`,
           check: (input) => {
             const val = safeEvalMath(input);
-            return !isNaN(val) && Math.abs(val - q5a_ans) < 1e-6;
+            return !isNaN(val) && Math.abs(val - q5a_ans) < 1e-9;
           },
-          hint1: `Använd sambandet mellan tiologaritm och potens med basen $10$: $\\lg x = y \\iff x = 10^y$.`,
-          hint2: `Sätt in $y = ${q5a_exp}$ i formeln $x = 10^y$ och räkna ut potensen.`,
+          hint1: `Använd tiologaritmens definition: $\\lg x = y \\iff x = 10^y$.`,
+          hint2: `$x = 10^{${q5a_exp}}$. Beräkna tiopotensen.`,
           solutionHtml: `
             <p>$\\lg x = ${q5a_exp} \\implies x = 10^{${q5a_exp}} = ${formatSvNumber(q5a_ans)}$</p>
             <p class="mt-1 font-semibold text-emerald-800">Svar: $x = ${formatSvNumber(q5a_ans)}$</p>
@@ -794,187 +838,391 @@
         },
         // 5b
         {
-          id: '5b',
-          part: 'A',
-          qNum: '5b',
-          title: 'Uppgift 5 b) — Lös ekvationen med potenslagar',
-          pointsLabel: '(1/0/0)',
-          ePts: 1,
-          cPts: 0,
-          type: 'math',
-          toolbarButtons: standardMathToolbar,
-          placeholder: 'Skriv ditt svar här...',
+          id: '5b', part: 'A', qNum: '5b',
+          title: 'Uppgift 5 b) — Lös potensekvationen',
+          pointsLabel: '(0/1/0)', ePts: 0, cPts: 1, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
           promptHtml: `<p class="text-slate-800">Lös ekvationen:</p>
             <div class="mt-2 text-lg font-semibold text-slate-900">$${q5b.base}^x \\cdot ${q5b.base}^{${q5b.k}} = ${q5b.base}^{${q5b.m}x}$</div>`,
           check: (input) => {
             const val = safeEvalMath(input);
-            return !isNaN(val) && Math.abs(val - q5b.ans) < 1e-6;
+            return !isNaN(val) && Math.abs(val - q5b.ans) < 1e-9;
           },
-          hint1: `Använd potenslagen $a^u \\cdot a^v = a^{u+v}$ i vänsterledet så att du får samma bas ($${q5b.base}$) på båda sidor.`,
-          hint2: `Vänsterledet blir $${q5b.base}^{x + ${q5b.k}}$. Eftersom baserna är lika måste exponenterna vara lika: $x + ${q5b.k} = ${q5b.m}x$.`,
+          hint1: `Förenkla vänsterledet med potenslagen $a^x \\cdot a^y = a^{x+y}$.`,
+          hint2: `Du får $${q5b.base}^{x+${q5b.k}} = ${q5b.base}^{${q5b.m}x}$. Eftersom baserna är lika måste exponenterna vara lika: $x + ${q5b.k} = ${q5b.m}x$.`,
           solutionHtml: `
-            <p>1. Förenkla vänsterledet med potenslag: $${q5b.base}^{x + ${q5b.k}} = ${q5b.base}^{${q5b.m}x}$</p>
-            <p>2. Sätt exponenterna lika: $x + ${q5b.k} = ${q5b.m}x$</p>
-            <p>3. Lös för $x$: $${q5b.k} = ${q5b.m - 1}x \\implies x = ${q5b.ans}$</p>
+            <p>$${q5b.base}^{x+${q5b.k}} = ${q5b.base}^{${q5b.m}x} \\implies x + ${q5b.k} = ${q5b.m}x \\implies ${q5b.m - 1}x = ${q5b.k} \\implies x = ${q5b.ans}$</p>
             <p class="mt-1 font-semibold text-emerald-800">Svar: $x = ${q5b.ans}$</p>
           `
         },
         // 6
         {
-          id: '6',
-          part: 'A',
-          qNum: '6',
-          title: 'Uppgift 6 — Begreppsförståelse om logaritmer',
-          pointsLabel: '(1/1/0)',
-          ePts: 1,
-          cPts: 1,
-          type: 'text',
-          placeholder: 'Förklara med hjälp av potenser varför logaritmen saknar lösning...',
-          promptHtml: `<p class="text-slate-800 leading-relaxed">Förklara varför logaritmer inte är definierade för negativa värden. Till exempel är $${q6.exprTex}$ odefinierad.</p>`,
-          hint1: `Skriv om $${q6.exprTex} = x$ till motsvarande exponentialekvation med basen $${q6.baseTex}$ ($b^x = y \\iff x = \\log_b(y)$).`,
-          hint2: `Ekvationen blir $${q6.baseTex}^x = ${q6.neg}$. Fundera på vilket tecken potensen $${q6.baseTex}^x$ alltid har, oavsett om $x$ är positivt, noll eller negativt.`,
-          rubricItems: [
-            `Jag har skrivit om $${q6.exprTex} = x$ till potensformen $${q6.baseTex}^x = ${q6.neg}$`,
-            `Jag har förklarat att $${q6.baseTex}^x$ alltid är ett positivt tal ($> 0$) för alla reella tal $x$ (även negativa $x$ ger positiva bråk som $${q6.exPowTex}$)`,
-            `Jag har dragit slutsatsen att $${q6.baseTex}^x$ därför aldrig kan bli lika med $${q6.neg}$ (eller något annat negativt tal)`
-          ],
+          id: '6', part: 'A', qNum: '6',
+          title: 'Uppgift 6 — Varför är logaritmen av ett negativt tal odefinierad?',
+          pointsLabel: '(0/1/0)', ePts: 0, cPts: 1, aPts: 0,
+          type: 'single-choice',
+          choices: q6_choices,
+          promptHtml: `<p class="text-slate-800">Förklara varför uttrycket $${q6.exprTex}$ inte har något reellt värde (är odefinierat).</p>`,
+          hint1: `Översätt $${q6.exprTex} = x$ till potensform med basen $${q6.baseTex}$.`,
+          hint2: `Potensekvationen blir $${q6.baseTex}^x = ${q6.neg}$. Kan en potens med positiv bas någonsin bli negativ (även om exponenten är negativ, t.ex. $${q6.exPowTex}$)?`,
           solutionHtml: `
-            <p><strong>Exempel på fullständig förklaring (E + C-nivå):</strong></p>
-            <p class="mt-1">Anta att $${q6.exprTex} = x$. Enligt logaritmens definition betyder detta att $${q6.baseTex}^x = ${q6.neg}$.</p>
-            <p class="mt-1">Men en positiv bas ($${q6.baseTex}$) upphöjd till vilket reellt tal $x$ som helst blir alltid strikt positivt ($${q6.baseTex}^x > 0$). Till exempel ger negativa exponenter positiva decimaltal ($${q6.exPowTex}$), och $${q6.baseTex}^0 = 1$.</p>
-            <p class="mt-1">Därför saknar ekvationen $${q6.baseTex}^x = ${q6.neg}$ lösning, och logaritmen av negativa tal är odefinierad.</p>
+            <p>Om $${q6.exprTex} = x$ så gäller att $${q6.baseTex}^x = ${q6.neg}$. Eftersom en positiv bas upphöjd till vilket reellt tal som helst alltid blir större än $0$ ($${q6.baseTex}^x > 0$), saknar ekvationen lösning.</p>
+            <p class="mt-1 font-semibold text-emerald-800">Rätt alternativ: Det finns inget reellt tal $x$ sådant att $${q6.baseTex}^x = ${q6.neg}$.</p>
           `
         },
         // 7
         {
-          id: '7',
-          part: 'A',
-          qNum: '7',
-          title: 'Uppgift 7 — Olikhet med logaritmer (flera rätta svar)',
-          pointsLabel: '(0/1/0)',
-          ePts: 0,
-          cPts: 1,
-          type: 'checkbox',
+          id: '7', part: 'A', qNum: '7',
+          title: 'Uppgift 7 — Vilka tal uppfyller olikheten?',
+          pointsLabel: '(0/1/0)', ePts: 0, cPts: 1, aPts: 0,
+          type: 'multi-choice',
           options: q7.options,
-          promptHtml: `<p class="text-slate-800">Vilka alternativ nedan uppfyller olikheten $${q7.lowExp} \\le \\lg x \\le ${q7.highExp}$? <em>(Kryssa i samtliga rätta alternativ.)</em></p>`,
-          hint1: `Översätt gränserna $${q7.lowExp}$ och $${q7.highExp}$ till tiopotenser: vilka tal har tiologaritmen $${q7.lowExp}$ respektive $${q7.highExp}$?`,
-          hint2: `$\\lg x = ${q7.lowExp} \\implies x = 10^{${q7.lowExp}} = ${formatSvNumber(q7.lowVal)}$ och $\\lg x = ${q7.highExp} \\implies x = 10^{${q7.highExp}} = ${formatSvNumber(q7.highVal)}$. Alla tal $x$ mellan $${formatSvNumber(q7.lowVal)}$ och $${formatSvNumber(q7.highVal)}$ uppfyller alltså olikheten!`,
+          promptHtml: `<p class="text-slate-800">Markera <strong>samtliga</strong> värden på $x$ som uppfyller olikheten:</p>
+            <div class="mt-2 text-lg font-semibold text-slate-900">$${q7.lowExp} \\le \\lg x \\le ${q7.highExp}$</div>`,
+          hint1: `Skriv om gränserna $${q7.lowExp}$ och $${q7.highExp}$ som tiologaritmer: $${q7.lowExp} = \\lg(10^{${q7.lowExp}})$ och $${q7.highExp} = \\lg(10^{${q7.highExp}})$.`,
+          hint2: `Olikheten motsvarar att $${formatSvNumber(q7.lowVal)} \\le x \\le ${formatSvNumber(q7.highVal)}$. Kryssa i alla $x$ som ligger i det intervallet.`,
           solutionHtml: `
-            <p>Vi skriver om olikheten med basen $10$:</p>
-            <p class="my-1">$${q7.lowExp} \\le \\lg x \\le ${q7.highExp} \\iff 10^{${q7.lowExp}} \\le x \\le 10^{${q7.highExp}} \\iff ${formatSvNumber(q7.lowVal)} \\le x \\le ${formatSvNumber(q7.highVal)}$</p>
-            <p class="mt-1 font-semibold text-emerald-800">Rätta alternativ: ${q7.options.filter(o => o.correct).map(o => o.label).join(', ')}</p>
+            <p>$${q7.lowExp} \\le \\lg x \\le ${q7.highExp} \\iff 10^{${q7.lowExp}} \\le x \\le 10^{${q7.highExp}} \\iff ${formatSvNumber(q7.lowVal)} \\le x \\le ${formatSvNumber(q7.highVal)}$.</p>
+            <p class="mt-1 font-semibold text-emerald-800">Rätt val: ${q7.options.filter(o => o.correct).map(o => o.label).join(', ')}</p>
           `
         },
         // 8
         {
-          id: '8',
-          part: 'A',
-          qNum: '8',
-          title: 'Uppgift 8 — Kombinera logaritm och negativ exponent',
-          pointsLabel: '(0/1/0)',
-          ePts: 0,
-          cPts: 1,
-          type: 'math',
-          toolbarButtons: standardMathToolbar,
-          placeholder: 'Skriv ditt svar här...',
-          promptHtml: `<p class="text-slate-800">Beräkna $${q8.exprTex}$ om $\\lg x = ${q8.lgX}$.</p>`,
+          id: '8', part: 'A', qNum: '8',
+          title: 'Uppgift 8 — Beräkna potensuttryck givet logaritm',
+          pointsLabel: '(0/1/0)', ePts: 0, cPts: 1, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
+          promptHtml: `<p class="text-slate-800">Beräkna det exakta värdet av $${q8.exprTex}$ om $\\lg x = ${q8.lgX}$.</p>`,
           check: (input) => {
             const val = safeEvalMath(input);
-            return !isNaN(val) && Math.abs(val - q8.ans) < 1e-12;
+            return !isNaN(val) && Math.abs(val - q8.ans) < 1e-6;
           },
-          hint1: `Börja med att bestämma vilket värde $x$ har utifrån informationen $\\lg x = ${q8.lgX}$.`,
-          hint2: `$\\lg x = ${q8.lgX}$ ger $x = 10^{${q8.lgX}} = ${q8.xVal.toString().replace('.', ',')}$. Sätt sedan in detta värde på $x$ i uttrycket $${q8.exprTex}$.`,
+          hint1: `Börja med att bestämma värdet på $x$ ur ekvationen $\\lg x = ${q8.lgX}$.`,
+          hint2: `$\\lg x = ${q8.lgX} \\implies x = 10^{${q8.lgX}} = ${q8.xVal.toString().replace('.', ',')}$. Sätt sedan in värdet på $x$ i uttrycket $${q8.exprTex}$.`,
           solutionHtml: `
-            <p>1. Bestäm $x$: $\\lg x = ${q8.lgX} \\implies x = 10^{${q8.lgX}} = ${q8.xVal.toString().replace('.', ',')}$</p>
-            <p>2. Sätt in i uttrycket: $${q8.exprTex} = ${q8.stepTex}$</p>
+            <p>$\\lg x = ${q8.lgX} \\implies x = 10^{${q8.lgX}} = ${q8.xVal.toString().replace('.', ',')}$.</p>
+            <p class="mt-1">Insättning ger: $${q8.exprTex} = ${q8.stepTex}$.</p>
             <p class="mt-1 font-semibold text-emerald-800">Svar: $${q8.ansText}$</p>
           `
         },
-        // 9 (Del B)
+
+        // =========================================================================
+        // UPPGIFTER 9 – 13 (DEL A)
+        // =========================================================================
+
+        // 9a
         {
-          id: '9',
-          part: 'B',
-          qNum: '9',
-          title: 'Uppgift 9 — Halveringstid',
-          pointsLabel: '(2/0/0)',
-          ePts: 2,
-          cPts: 0,
-          type: 'math',
-          toolbarButtons: [],
-          placeholder: 'Skriv ditt svar här...',
-          promptHtml: `<p class="text-slate-800 leading-relaxed">En dos av ${q9.subst} innehåller $${q9.mg}$ mg av det verksamma ämnet. Mängden i kroppen minskar med $${q9.decPct}\\,\\%$ per timme. Efter hur lång tid har mängden halverats? <em>Svara med en decimal.</em></p>`,
+          id: '9a', part: 'A', qNum: '9a',
+          title: 'Uppgift 9 a) — Lös potensekvationen exakt',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. 11^(1/7) eller rot(7, 11)',
+          promptHtml: `<p class="text-slate-800">Lös ekvationen. Svara exakt:</p>
+            <div class="mt-2 text-lg font-semibold text-slate-900">$x^{${img1_1a.exp}} = ${img1_1a.rhs}$</div>`,
           check: (input) => {
             const val = safeEvalMath(input);
-            return !isNaN(val) && Math.abs(val - Number(q9_ans.toFixed(1))) <= 0.11;
+            return !isNaN(val) && Math.abs(val - img1_1a_val) < 1e-6;
           },
-          hint1: `Ställ upp en exponentialfunktion $y = C \\cdot a^x$. Hur stor är förändringsfaktorn $a$ när mängden minskar med $${q9.decPct}\\,\\%$ per timme, och hur mycket återstår vid halvering?`,
-          hint2: `Förändringsfaktorn är $1 - 0,${q9.decPct} = ${q9.ff}$ och hälften av $${q9.mg}$ mg är $${q9.mg / 2}$ mg. Ekvationen $${q9.mg} \\cdot ${q9.ff}^x = ${q9.mg / 2}$ förenklas till $${q9.ff}^x = 0,5$, som löses med $x = \\log_{${q9.ff}}(0,5)$.`,
+          hint1: `Variabeln $x$ står i basen. Vilken räkneoperation tar bort exponenten $${img1_1a.exp}$?`,
+          hint2: `Upphöj båda led till $\\frac{1}{${img1_1a.exp}}$ (eller dra $${img1_1a.exp}$:te roten ur $${img1_1a.rhs}$).`,
           solutionHtml: `
-            <p>1. Ställ upp ekvationen där $x$ är tiden i timmar:</p>
-            <p class="ml-3">$${q9.mg} \\cdot ${q9.ff}^x = ${q9.mg / 2} \\implies ${q9.ff}^x = 0,5$</p>
-            <p class="mt-1">2. Lös ut $x$ med logaritmen i bas $${q9.ff}$ (eller med $\\lg$):</p>
-            <p class="ml-3">$x = \\log_{${q9.ff}}(0,5) = \\frac{\\lg 0,5}{\\lg ${q9.ff}} \\approx ${q9_ans.toFixed(2).replace('.', ',')}$ timmar</p>
-            <p class="mt-1 font-semibold text-emerald-800">Svar: Efter ca $${q9_ans.toFixed(1).replace('.', ',')}$ timmar</p>
+            <p>$x^{${img1_1a.exp}} = ${img1_1a.rhs} \\implies x = ${img1_1a.rhs}^{1/${img1_1a.exp}} = \\sqrt[${img1_1a.exp}]{${img1_1a.rhs}}$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = ${img1_1a.rhs}^{1/${img1_1a.exp}}$ (eller $\\sqrt[${img1_1a.exp}]{${img1_1a.rhs}}$)</p>
           `
         },
-        // 10 (Del B)
+        // 9b
         {
-          id: '10',
-          part: 'B',
-          qNum: '10',
-          title: 'Uppgift 10 — Årlig procentuell värdeökning',
-          pointsLabel: '(2/0/0)',
-          ePts: 2,
-          cPts: 0,
-          type: 'math',
-          toolbarButtons: [],
-          placeholder: 'Skriv ditt svar här...',
-          promptHtml: `<p class="text-slate-800 leading-relaxed">En person köpte aktier för $${formatSvNumber(q10.start)}$ kr. $${q10.years}$ år senare kunde hon sälja dessa aktier för $${formatSvNumber(q10.end)}$ kr.</p>
-            <p class="text-slate-800 mt-1">Hur stor årlig procentuell värdeökning av hennes kapital motsvarar detta? <em>Svara i procent med en decimal.</em></p>`,
+          id: '9b', part: 'A', qNum: '9b',
+          title: 'Uppgift 9 b) — Lös exponentialekvationen exakt',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. lg(50)',
+          promptHtml: `<p class="text-slate-800">Lös ekvationen. Svara exakt:</p>
+            <div class="mt-2 text-lg font-semibold text-slate-900">$10^x = ${img1_1b.rhs}$</div>`,
           check: (input) => {
             const val = safeEvalMath(input);
-            if (isNaN(val)) return false;
-            const targetPct = Number(q10_pct.toFixed(1));
-            return Math.abs(val - targetPct) <= 0.15 || Math.abs(val * 100 - targetPct) <= 0.15;
+            return !isNaN(val) && Math.abs(val - img1_1b_val) < 1e-6;
           },
-          hint1: `Kalla den årliga förändringsfaktorn för $x$. Ställ upp en potensekvation med startvärdet $${formatSvNumber(q10.start)}$ kr, slutvärdet $${formatSvNumber(q10.end)}$ kr och tiden $${q10.years}$ år.`,
-          hint2: `Ekvationen är $${formatSvNumber(q10.start)} \\cdot x^{${q10.years}} = ${formatSvNumber(q10.end)}$. Dividera med $${formatSvNumber(q10.start)}$ och ta sedan $${q10.years}$:e roten ur (upphöj till $\\frac{1}{${q10.years}}$) för att få förändringsfaktorn $x$.`,
+          hint1: `Använd definitionen av tiologaritmen: $10^x = y \\iff x = \\lg y$.`,
+          hint2: `Eftersom basen är $10$ blir $x$ direkt tiologaritmen av $${img1_1b.rhs}$.`,
           solutionHtml: `
-            <p>1. Låt $x$ vara den årliga förändringsfaktorn:</p>
-            <p class="ml-3">$${formatSvNumber(q10.start)} \\cdot x^{${q10.years}} = ${formatSvNumber(q10.end)}$</p>
-            <p class="mt-1">2. Lös ut $x$:</p>
-            <p class="ml-3">$x^{${q10.years}} = \\frac{${formatSvNumber(q10.end)}}{${formatSvNumber(q10.start)}} = ${(q10.end / q10.start).toFixed(4).replace('.', ',')} \\implies x = \\left(\\frac{${formatSvNumber(q10.end)}}{${formatSvNumber(q10.start)}}\\right)^{1/${q10.years}} \\approx ${q10_ff.toFixed(4).replace('.', ',')}$</p>
-            <p class="mt-1">3. Förändringsfaktorn $${q10_ff.toFixed(3).replace('.', ',')}$ motsvarar en årlig ökning med $(${q10_ff.toFixed(3).replace('.', ',')} - 1) \\cdot 100\\,\\% \\approx ${q10_pct.toFixed(1).replace('.', ',')}\\,\\%$.</p>
-            <p class="mt-1 font-semibold text-emerald-800">Svar: $${q10_pct.toFixed(1).replace('.', ',')}\\,\\%$</p>
+            <p>Enligt tiologaritmens definition gäller: $10^x = ${img1_1b.rhs} \\implies x = \\lg ${img1_1b.rhs}$.</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = \\lg ${img1_1b.rhs}$</p>
           `
         },
-        // 11 (Del B)
+        // 9c
         {
-          id: '11',
-          part: 'B',
-          qNum: '11',
-          title: 'Uppgift 11 — Ränta och total tid till sparmål',
-          pointsLabel: '(0/2/0)',
-          ePts: 0,
-          cPts: 2,
-          type: 'math',
-          toolbarButtons: [],
-          placeholder: 'Skriv ditt svar här...',
-          promptHtml: `<p class="text-slate-800 leading-relaxed">${q11.name} öppnar ett bankkonto med fast ränta och sätter in $${formatSvNumber(q11.start)}$ kr. Efter $${q11.years}$ år har beloppet vuxit till $${formatSvNumber(q11.end)}$ kr.</p>
-            <p class="text-slate-800 mt-1 leading-relaxed">Hur många år tar det från att bankkontot öppnats till att det ursprungliga beloppet ${q11.multWord}? Du kan anta att den procentuella ökningen är densamma under alla år. <em>Svara med en decimal.</em></p>`,
+          id: '9c', part: 'A', qNum: '9c',
+          title: 'Uppgift 9 c) — Lös ekvationen exakt',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. log_2(30) eller lg(30)/lg(2)',
+          promptHtml: `<p class="text-slate-800">Lös ekvationen. Svara exakt:</p>
+            <div class="mt-2 text-lg font-semibold text-slate-900">$${img1_1c.add} + ${img1_1c.base}^x = ${img1_1c.rhs}$</div>`,
           check: (input) => {
             const val = safeEvalMath(input);
-            return !isNaN(val) && Math.abs(val - Number(q11_targetYears.toFixed(1))) <= 0.15;
+            return !isNaN(val) && Math.abs(val - img1_1c_val) < 1e-6;
           },
-          hint1: `Lös uppgiften i två steg: <strong>Steg 1:</strong> Bestäm den årliga förändringsfaktorn $a$ utifrån de första $${q11.years}$ åren. <strong>Steg 2:</strong> Använd samma förändringsfaktor $a$ och $\\log_a(${q11.mult})$ för att beräkna totala tiden till $${formatSvNumber(q11.start * q11.mult)}$ kr.`,
-          hint2: `Steg 1: $${formatSvNumber(q11.start)} \\cdot a^{${q11.years}} = ${formatSvNumber(q11.end)} \\implies a = \\left(\\frac{${q11.end}}{${q11.start}}\\right)^{1/${q11.years}} \\approx ${q11_ff.toFixed(4).replace('.', ',')}$. Steg 2: Lös $a^t = ${q11.mult}$, dvs. $t = \\log_a(${q11.mult})$.`,
+          hint1: `Börja med att subtrahera $${img1_1c.add}$ från båda led så att potensen $${img1_1c.base}^x$ står ensam.`,
+          hint2: `Du får $${img1_1c.base}^x = ${img1_1c.diff}$. Logaritmera båda led med $\\lg$ eller använd $\\log_{${img1_1c.base}}(${img1_1c.diff})$.`,
           solutionHtml: `
-            <p><strong>Steg 1: Beräkna den årliga förändringsfaktorn $a$</strong></p>
-            <p class="ml-3">$${formatSvNumber(q11.start)} \\cdot a^{${q11.years}} = ${formatSvNumber(q11.end)} \\implies a^{${q11.years}} = \\frac{${formatSvNumber(q11.end)}}{${formatSvNumber(q11.start)}} \\implies a = \\left(\\frac{${formatSvNumber(q11.end)}}{${formatSvNumber(q11.start)}}\\right)^{1/${q11.years}} \\approx ${q11_ff.toFixed(5).replace('.', ',')}$</p>
-            <p class="mt-2"><strong>Steg 2: Beräkna totala tiden $t$ tills beloppet ${q11.multWord} ($${formatSvNumber(q11.start * q11.mult)}$ kr)</strong></p>
-            <p class="ml-3">$${formatSvNumber(q11.start)} \\cdot a^t = ${formatSvNumber(q11.start * q11.mult)} \\implies a^t = ${q11.mult}$</p>
-            <p class="ml-3">$t = \\log_{a}(${q11.mult}) = \\frac{\\lg ${q11.mult}}{\\lg ${q11_ff.toFixed(5).replace('.', ',')}} \\approx ${q11_targetYears.toFixed(2).replace('.', ',')}$ år</p>
-            <p class="mt-1 font-semibold text-emerald-800">Svar: Det tar ca $${q11_targetYears.toFixed(1).replace('.', ',')}$ år från att kontot öppnats.</p>
+            <p>$${img1_1c.add} + ${img1_1c.base}^x = ${img1_1c.rhs} \\implies ${img1_1c.base}^x = ${img1_1c.rhs} - ${img1_1c.add} = ${img1_1c.diff}$</p>
+            <p class="mt-1">$x = \\log_{${img1_1c.base}}(${img1_1c.diff}) = \\frac{\\lg ${img1_1c.diff}}{\\lg ${img1_1c.base}}$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = \\log_{${img1_1c.base}}(${img1_1c.diff})$ (eller $\\frac{\\lg ${img1_1c.diff}}{\\lg ${img1_1c.base}}$)</p>
+          `
+        },
+
+        // 10
+        {
+          id: '10', part: 'A', qNum: '10',
+          title: 'Uppgift 10 — Vad betyder räknarens svar på tiologaritmen?',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'single-choice',
+          choices: img1_2_choices,
+          promptHtml: `<p class="text-slate-800">Om du skriver $\\lg ${img1_2.num}$ följt av ENTER på en viss räknare så svarar den $${img1_2.dec}$.</p>
+            <p class="mt-2 font-medium text-slate-900">Vad är det egentligen den har räknat ut?</p>`,
+          hint1: `Tiologaritmen $\\lg y$ besvarar frågan: "Vilken exponent ska basen $10$ ha för att potensen ska bli $y$?"`,
+          hint2: `Om $\\lg ${img1_2.num} \\approx ${img1_2.dec}$ så innebär det enligt potensformen att $10^{${img1_2.dec}} \\approx ${img1_2.num}$.`,
+          solutionHtml: `
+            <p>Tiologaritmen $\\lg ${img1_2.num}$ är den exponent som talet $10$ ska upphöjas till för att resultatet ska bli $${img1_2.num}$, alltså $10^{${img1_2.dec}} \\approx ${img1_2.num}$.</p>
+            <p class="mt-1 font-semibold text-emerald-800">Rätt alternativ: A</p>
+          `
+        },
+
+        // 11a
+        {
+          id: '11a', part: 'A', qNum: '11a',
+          title: 'Uppgift 11 a) — Lös logaritmekvationen exakt',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Skriv ditt svar här...',
+          promptHtml: `<p class="text-slate-800">Lös ekvationen och svara exakt:</p>
+            <div class="mt-2 text-lg font-semibold text-slate-900">$${img1_3a.coeff} \\lg x - ${img1_3a.sub} = ${img1_3a.rhs}$</div>`,
+          check: (input) => {
+            const val = safeEvalMath(input);
+            return !isNaN(val) && Math.abs(val - img1_3a.ans) < 1e-6;
+          },
+          hint1: `Lös ut $\\lg x$ först på samma sätt som i en vanlig linjär ekvation: addera $${img1_3a.sub}$ och dividera med $${img1_3a.coeff}$.`,
+          hint2: `Du får $\\lg x = ${img1_3a.lgVal}$. Skriv om i potensform: $x = 10^{${img1_3a.lgVal}}$.`,
+          solutionHtml: `
+            <p>$${img1_3a.coeff} \\lg x - ${img1_3a.sub} = ${img1_3a.rhs} \\implies ${img1_3a.coeff} \\lg x = ${img1_3a.rhs + img1_3a.sub} \\implies \\lg x = ${img1_3a.lgVal}$</p>
+            <p class="mt-1">$x = 10^{${img1_3a.lgVal}} = ${formatSvNumber(img1_3a.ans)}$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = ${formatSvNumber(img1_3a.ans)}$ (eller $10^{${img1_3a.lgVal}}$)</p>
+          `
+        },
+        // 11b
+        {
+          id: '11b', part: 'A', qNum: '11b',
+          title: 'Uppgift 11 b) — Lös exponentialekvationen exakt',
+          pointsLabel: '(0/1/0)', ePts: 0, cPts: 1, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. lg(45)/3',
+          promptHtml: `<p class="text-slate-800">Lös ekvationen och svara exakt:</p>
+            <div class="mt-2 text-lg font-semibold text-slate-900">$${img1_3b.mult} \\cdot 10^{${img1_3b.expCoeff}x} = ${img1_3b.rhs}$</div>`,
+          check: (input) => {
+            const val = safeEvalMath(input);
+            return !isNaN(val) && Math.abs(val - img1_3b_val) < 1e-6;
+          },
+          hint1: `Dividera båda led med $${img1_3b.mult}$ för att få tiopotensen $10^{${img1_3b.expCoeff}x}$ ensam.`,
+          hint2: `Du får $10^{${img1_3b.expCoeff}x} = ${img1_3b.ratio}$, vilket ger $${img1_3b.expCoeff}x = \\lg ${img1_3b.ratio}$. Dividera sedan med $${img1_3b.expCoeff}$.`,
+          solutionHtml: `
+            <p>$${img1_3b.mult} \\cdot 10^{${img1_3b.expCoeff}x} = ${img1_3b.rhs} \\implies 10^{${img1_3b.expCoeff}x} = ${img1_3b.ratio}$</p>
+            <p class="mt-1">$${img1_3b.expCoeff}x = \\lg ${img1_3b.ratio} \\implies x = \\frac{\\lg ${img1_3b.ratio}}{${img1_3b.expCoeff}}$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = \\frac{\\lg ${img1_3b.ratio}}{${img1_3b.expCoeff}}$</p>
+          `
+        },
+
+        // 12
+        {
+          id: '12', part: 'A', qNum: '12',
+          title: 'Uppgift 12 — Lös logaritm- och potensekvationen exakt',
+          pointsLabel: '(0/2/0)', ePts: 0, cPts: 2, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'T.ex. log_3(100) - 1',
+          promptHtml: `<p class="text-slate-800">Lös ekvationen, och svara exakt:</p>
+            <div class="mt-2 text-lg font-semibold text-slate-900">$\\lg\\left(${img1_4_terms}\\right) = ${img1_4.lgRhs}$</div>`,
+          check: (input) => {
+            const val = safeEvalMath(input);
+            return !isNaN(val) && Math.abs(val - img1_4_val) < 1e-6;
+          },
+          hint1: `Förenkla summan inuti parentesen! Hur många likadana termer av $${img1_4.base}^x$ adderas ihop?`,
+          hint2: `$${img1_4_terms} = ${img1_4.base} \\cdot ${img1_4.base}^x = ${img1_4.base}^{x+1}$. Ekvationen blir $\\lg(${img1_4.base}^{x+1}) = ${img1_4.lgRhs} \\implies ${img1_4.base}^{x+1} = ${img1_4.pow10}$.`,
+          solutionHtml: `
+            <p>Förenkla parentesen med potenslagarna: $${img1_4_terms} = ${img1_4.base} \\cdot ${img1_4.base}^x = ${img1_4.base}^{x+1}$.</p>
+            <p class="mt-1">Skriv om logaritmekvationen i potensform:</p>
+            <p class="mt-1">$\\lg(${img1_4.base}^{x+1}) = ${img1_4.lgRhs} \\implies ${img1_4.base}^{x+1} = 10^{${img1_4.lgRhs}} = ${img1_4.pow10}$</p>
+            <p class="mt-1">$x + 1 = \\log_{${img1_4.base}}(${img1_4.pow10}) \\implies x = \\log_{${img1_4.base}}(${img1_4.pow10}) - 1 = \\frac{\\lg ${img1_4.pow10}}{\\lg ${img1_4.base}} - 1$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $x = \\log_{${img1_4.base}}(${img1_4.pow10}) - 1$ (eller $\\frac{${img1_4.lgRhs}}{\\lg ${img1_4.base}} - 1$)</p>
+          `
+        },
+
+        // 13
+        {
+          id: '13', part: 'A', qNum: '13',
+          title: 'Uppgift 13 — Ordna tal i storleksordning',
+          pointsLabel: '(0/2/0)', ePts: 0, cPts: 2, aPts: 0,
+          type: 'ordering',
+          items: img1_5_shuffled,
+          correctOrderIds: img1_5_sorted.map(i => i.id),
+          promptHtml: `<p class="text-slate-800">Ordna följande tal i storleksordning från <strong>största</strong> till <strong>minsta</strong> värde genom att bestämma värdet för respektive tal:</p>
+            <div class="mt-3 flex flex-wrap gap-3">
+              ${img1_5_shuffled.map(item => `<span class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 font-semibold text-slate-900">$${item.tex}$</span>`).join('')}
+            </div>`,
+          hint1: `Beräkna värdet för varje enskilt tal. Kom ihåg att $\\log_b(a) = c \\iff b^c = a$ och att $\\lg(10^k) = k$.`,
+          hint2: `Skriv om bråk eller decimaltal som tiopotenser, t.ex. $\\frac{1}{10} = 10^{-1}$ och $0,01 = 10^{-2}$, samt $\\lg 1 = 0$ eftersom $10^0 = 1$.`,
+          solutionHtml: `
+            <p>Vi beräknar värdet av varje tal:</p>
+            <ul class="list-disc pl-5 mt-1 space-y-0.5">
+              ${img1_5_sorted.map(item => `<li>$${item.tex} = ${item.approx}$</li>`).join('')}
+            </ul>
+            <p class="mt-2 font-semibold text-emerald-800">Ordning från störst till minst: ${img1_5_sorted.map(i => `$${i.tex}$`).join(' $>$ ')}</p>
+          `
+        },
+
+        // =========================================================================
+        // DEL B: UPPGIFT 14 – 17
+        // =========================================================================
+
+        // 14a
+        {
+          id: '14a', part: 'B', qNum: '14a',
+          title: 'Uppgift 14 a) — Årlig procentuell värdeökning',
+          pointsLabel: '(1/0/0)', ePts: 1, cPts: 0, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Svara i procent, t.ex. 8',
+          promptHtml: `<p class="text-slate-800">${img2_6.names} har köpt en lägenhet för $${formatSvNumber(img2_6.start)}\\text{ kr}$. Lägenhetens värde kan beskrivas med</p>
+            <div class="my-2 text-base font-semibold text-slate-900">$V(t) = ${formatSvNumber(img2_6.start)} \\cdot ${img2_6.ff}^t$</div>
+            <p class="text-slate-800">där $V$ är lägenhetens värde i kr och $t$ är tiden i år efter köpet.</p>
+            <p class="mt-2 font-medium text-slate-900">a) Med hur många procent ökar lägenhetens värde per år?</p>`,
+          check: (input) => {
+            const val = safeEvalMath(input);
+            return !isNaN(val) && Math.abs(val - img2_6.pct) < 1e-6;
+          },
+          hint1: `Läs av förändringsfaktorn $a$ i exponentialfunktionen $V(t) = C \\cdot a^t$.`,
+          hint2: `Förändringsfaktorn är $${img2_6.ff} = 1 + ${img2_6.pct / 100}$, vilket motsvarar en ökning med $${img2_6.pct}\\,\\%$ per år.`,
+          solutionHtml: `
+            <p>Förändringsfaktorn är $a = ${img2_6.ff}$, vilket innebär att värdet ökar med $${img2_6.ff} - 1 = 0,0${img2_6.pct} = ${img2_6.pct}\\,\\%$ per år.</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $${img2_6.pct}\\,\\%$</p>
+          `
+        },
+        // 14b
+        {
+          id: '14b', part: 'B', qNum: '14b',
+          title: 'Uppgift 14 b) — Tid till ett visst lägenhetsvärde',
+          pointsLabel: '(2/0/0)', ePts: 2, cPts: 0, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Svara i år (t.ex. 5,3)',
+          promptHtml: `<p class="text-slate-800">Fortsättning på uppgift 14 ($V(t) = ${formatSvNumber(img2_6.start)} \\cdot ${img2_6.ff}^t$):</p>
+            <p class="mt-1 font-medium text-slate-900">b) Efter hur lång tid kommer lägenheten vara värd $${formatSvNumber(img2_6.target)}\\text{ kr}$?</p>`,
+          check: (input) => {
+            const val = safeEvalMath(input);
+            return !isNaN(val) && Math.abs(val - img2_6b_years) < 0.12;
+          },
+          hint1: `Sätt $V(t) = ${formatSvNumber(img2_6.target)}$ och ställ upp ekvationen $${formatSvNumber(img2_6.start)} \\cdot ${img2_6.ff}^t = ${formatSvNumber(img2_6.target)}$.`,
+          hint2: `Dividera båda led med $${formatSvNumber(img2_6.start)}$ så att $${img2_6.ff}^t = ${(img2_6.target / img2_6.start).toFixed(4).replace('.', ',')}$, och lös med logaritmer.`,
+          solutionHtml: `
+            <p>$${formatSvNumber(img2_6.start)} \\cdot ${img2_6.ff}^t = ${formatSvNumber(img2_6.target)} \\implies ${img2_6.ff}^t = \\frac{${formatSvNumber(img2_6.target)}}{${formatSvNumber(img2_6.start)}}$</p>
+            <p class="mt-1">$t = \\frac{\\lg(${(img2_6.target / img2_6.start).toFixed(3).replace('.', ',')})}{\\lg ${img2_6.ff}} \\approx ${formatSvNumber(img2_6b_years, 2)}\\text{ år}$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: Efter cirka $${formatSvNumber(img2_6b_years, 1)}\\text{ år}$</p>
+          `
+        },
+        // 14c
+        {
+          id: '14c', part: 'B', qNum: '14c',
+          title: 'Uppgift 14 c) — Ny funktion med tiden i månader',
+          pointsLabel: '(0/0/1)', ePts: 0, cPts: 0, aPts: 1,
+          type: 'formula',
+          toolbarButtons: [
+            { label: '^( )', insert: '^(' },
+            { label: 't/12', insert: 't/12' },
+            { label: '1/12', insert: '1/12' },
+            { label: '*', insert: '*' }
+          ],
+          placeholder: 'T.ex. 2000000 * 1,08^(t/12)',
+          promptHtml: `<p class="text-slate-800">Fortsättning på uppgift 14 ($V(t) = ${formatSvNumber(img2_6.start)} \\cdot ${img2_6.ff}^t$):</p>
+            <p class="mt-1 font-medium text-slate-900">c) Teckna en ny funktion som anger lägenhetens värde $V$ i kr som funktion av tiden $t$, där tiden nu istället ska räknas i <strong>månader</strong> efter inköpet.</p>`,
+          check: (input) => {
+            const testMonths = [0, 6, 12, 24];
+            for (const m of testMonths) {
+              const studentVal = safeEvalMath(input, { t: m });
+              const expectedVal = img2_6.start * Math.pow(img2_6.ffDot, m / 12);
+              if (isNaN(studentVal) || Math.abs(studentVal - expectedVal) / expectedVal > 0.005) {
+                return false;
+              }
+            }
+            return true;
+          },
+          hint1: `Om $t$ anges i månader, hur många år motsvarar $t$ månader? (T.ex. $12$ månader $= 1$ år, $6$ månader $= 0,5$ år).`,
+          hint2: `$t$ månader motsvarar $\\frac{t}{12}$ år. Ersätt antalet år i exponenten med $\\frac{t}{12}$, eller beräkna den månatliga förändringsfaktorn $${img2_6.ff}^{1/12}$.`,
+          solutionHtml: `
+            <p>Eftersom $1\\text{ år} = 12\\text{ månader}$ motsvarar $t$ månader $\\frac{t}{12}$ år.</p>
+            <p class="mt-1">$V(t) = ${formatSvNumber(img2_6.start)} \\cdot ${img2_6.ff}^{t/12} = ${formatSvNumber(img2_6.start)} \\cdot \\left(${img2_6.ff}^{1/12}\\right)^t \\approx ${formatSvNumber(img2_6.start)} \\cdot ${formatSvNumber(Math.pow(img2_6.ffDot, 1/12), 4)}^t$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: $V(t) = ${formatSvNumber(img2_6.start)} \\cdot ${img2_6.ff}^{t/12}$</p>
+          `
+        },
+
+        // 15
+        {
+          id: '15', part: 'B', qNum: '15',
+          title: 'Uppgift 15 — Genomsnittlig daglig procentuell ökning',
+          pointsLabel: '(2/0/0)', ePts: 2, cPts: 0, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Svara i procent per dag (t.ex. 3,4)',
+          promptHtml: `<p class="text-slate-800">En aktie har ökat i värde från $${img2_7.start}\\text{ kr}$ till $${img2_7.end}\\text{ kr}$ på en arbetsvecka ($${img2_7.days}$ dagar).</p>
+            <p class="mt-1 font-medium text-slate-900">Hur stor har den genomsnittliga procentuella ökningen varit per dag?</p>`,
+          check: (input) => {
+            const val = safeEvalMath(input);
+            return !isNaN(val) && Math.abs(val - img2_7_pct) < 0.08;
+          },
+          hint1: `Kalla den dagliga förändringsfaktorn för $a$. Ställ upp ekvationen $${img2_7.start} \\cdot a^{${img2_7.days}} = ${img2_7.end}$.`,
+          hint2: `Lös ut $a = \\left(\\frac{${img2_7.end}}{${img2_7.start}}\\right)^{1/${img2_7.days}} \\approx ${formatSvNumber(img2_7_ff, 4)}$. Omvandla $a$ till procentuell ökning genom $(a - 1) \\cdot 100$.`,
+          solutionHtml: `
+            <p>$${img2_7.start} \\cdot a^{${img2_7.days}} = ${img2_7.end} \\implies a^{${img2_7.days}} = \\frac{${img2_7.end}}{${img2_7.start}}$</p>
+            <p class="mt-1">$a = \\left(\\frac{${img2_7.end}}{${img2_7.start}}\\right)^{1/${img2_7.days}} \\approx ${formatSvNumber(img2_7_ff, 4)}$</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: Cirka $${formatSvNumber(img2_7_pct, 2)}\\,\\%$ per dag</p>
+          `
+        },
+
+        // 16
+        {
+          id: '16', part: 'B', qNum: '16',
+          title: 'Uppgift 16 — Bestäm årtal för minskande population',
+          pointsLabel: '(0/3/0)', ePts: 0, cPts: 3, aPts: 0,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Ange årtal (t.ex. 2046)',
+          promptHtml: `<p class="text-slate-800">Antalet isbjörnar i världen har minskat de senaste åren. Det främsta hotet mot isbjörnen är den globala temperaturhöjningen som bland annat gör att havsisarnas utbredning krymper.</p>
+            <p class="mt-2 text-slate-800">År $${img2_8.y1}$ fanns det ungefär $${formatSvNumber(img2_8.n1)}$ isbjörnar i världen och år $${img2_8.y2}$ var antalet isbjörnar ungefär $${formatSvNumber(img2_8.n2)}$. Anta att den årliga procentuella förändringen av antalet isbjörnar var lika stor under tidsperioden och att förändringen fortsätter i samma takt även efter år $${img2_8.y2}$.</p>
+            <p class="mt-2 font-medium text-slate-900">Bestäm vilket år som isbjörnarnas antal kan förväntas vara $${formatSvNumber(img2_8.target)}$.</p>`,
+          check: (input) => {
+            const val = safeEvalMath(input);
+            return !isNaN(val) && Math.abs(val - img2_8_exactYear) <= 1.2;
+          },
+          hint1: `Steg 1: Mellan år $${img2_8.y1}$ och år $${img2_8.y2}$ har det gått $${img2_8_dt}$ år. Beräkna den årliga förändringsfaktorn $a$ ur $${formatSvNumber(img2_8.n1)} \\cdot a^{${img2_8_dt}} = ${formatSvNumber(img2_8.n2)}$.`,
+          hint2: `Steg 2: Du får $a \\approx ${formatSvNumber(img2_8_ff, 5)}$. Ställ sedan upp ekvationen $${formatSvNumber(img2_8.n1)} \\cdot a^t = ${formatSvNumber(img2_8.target)}$ och addera $t$ till startåret $${img2_8.y1}$.`,
+          solutionHtml: `
+            <p><strong>1. Årlig förändringsfaktor:</strong> Från ${img2_8.y1} till ${img2_8.y2} är det $t = ${img2_8_dt}$ år.</p>
+            <p class="mt-1">$${formatSvNumber(img2_8.n1)} \\cdot a^{${img2_8_dt}} = ${formatSvNumber(img2_8.n2)} \\implies a = \\left(\\frac{${formatSvNumber(img2_8.n2)}}{${formatSvNumber(img2_8.n1)}}\\right)^{1/${img2_8_dt}} \\approx ${formatSvNumber(img2_8_ff, 5)}$</p>
+            <p class="mt-2"><strong>2. Tid till ${formatSvNumber(img2_8.target)} isbjörnar:</strong></p>
+            <p class="mt-1">$${formatSvNumber(img2_8.n1)} \\cdot ${formatSvNumber(img2_8_ff, 5)}^t = ${formatSvNumber(img2_8.target)} \\implies t = \\frac{\\lg(${formatSvNumber(img2_8.target)} / ${formatSvNumber(img2_8.n1)})}{\\lg ${formatSvNumber(img2_8_ff, 5)}} \\approx ${formatSvNumber(img2_8_yearsFromY1, 1)}\\text{ år}$</p>
+            <p class="mt-1">Årtal: $${img2_8.y1} + ${formatSvNumber(img2_8_yearsFromY1, 1)} \\approx ${formatSvNumber(img2_8_exactYear, 1)} \\implies$ år $${img2_8_roundYear}$.</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: År $${img2_8_roundYear}$</p>
+          `
+        },
+
+        // 17
+        {
+          id: '17', part: 'B', qNum: '17',
+          title: 'Uppgift 17 — När har Alis och Veras bilar samma värde?',
+          pointsLabel: '(0/1/2)', ePts: 0, cPts: 1, aPts: 2,
+          type: 'math', toolbarButtons: standardMathToolbar, placeholder: 'Ange årtal (t.ex. 2023)',
+          promptHtml: `<p class="text-slate-800">År $${img2_9.y1}$ köpte kompisarna Ali och Vera varsin bil. Ali köpte en helt ny lyxbil och visste redan då att bilen skulle minska i värde med åren. Vera köpte en veteranbil som en investering och antog att den skulle öka i värde genom åren. När de köpte sina bilar kostade Alis bil $${img2_9.ratio}$ gånger så mycket som Veras.</p>
+            <p class="mt-2 text-slate-800">År $${img2_9.y2}$ gör båda en värdering av sina respektive bilar. Det visar sig att Alis bil nu är värd ${img2_9.aliDesc} av vad han köpte den för. Veras bil har på samma tid ${img2_9.veraDesc} sitt värde. Antag att värdet på respektive bil förändras exponentiellt med avseende på tiden.</p>
+            <p class="mt-2 font-medium text-slate-900">Vilket år kommer Alis och Veras bil ha samma värde om värdet på respektive bil fortsätter ändras på samma sätt?</p>`,
+          check: (input) => {
+            const val = safeEvalMath(input);
+            return !isNaN(val) && Math.abs(val - img2_9_exactYear) <= 1.2;
+          },
+          hint1: `Inför en variabel $x$ för Veras inköpspris år $${img2_9.y1}$. Då är Alis inköpspris $${img2_9.ratio}x$. Från $${img2_9.y1}$ till $${img2_9.y2}$ går det $${img2_9_dt}$ år – bestäm respektive bils årliga förändringsfaktor $a_{\\text{Ali}}$ och $a_{\\text{Vera}}$.`,
+          hint2: `$a_{\\text{Ali}} = ${img2_9.aliFactor.toString().replace('.', ',')}^{1/${img2_9_dt}} \\approx ${formatSvNumber(img2_9_ffA, 4)}$ och $a_{\\text{Vera}} = ${img2_9.veraFactor.toString().replace('.', ',')}^{1/${img2_9_dt}} \\approx ${formatSvNumber(img2_9_ffV, 4)}$. Ställ upp ekvationen $${img2_9.ratio}x \\cdot a_{\\text{Ali}}^t = x \\cdot a_{\\text{Vera}}^t$ (förkorta bort $x$!).`,
+          solutionHtml: `
+            <p>Låt Veras inköpspris år ${img2_9.y1} vara $x$ kr. Då kostade Alis bil $${img2_9.ratio}x$ kr. Mellan ${img2_9.y1} och ${img2_9.y2} går det $${img2_9_dt}$ år.</p>
+            <p class="mt-1"><strong>1. Årliga förändringsfaktorer:</strong></p>
+            <p>$a_{\\text{Ali}} = ${img2_9.aliFactor.toString().replace('.', ',')}^{1/${img2_9_dt}} \\approx ${formatSvNumber(img2_9_ffA, 4)}$ och $a_{\\text{Vera}} = ${img2_9.veraFactor.toString().replace('.', ',')}^{1/${img2_9_dt}} \\approx ${formatSvNumber(img2_9_ffV, 4)}$.</p>
+            <p class="mt-2"><strong>2. Sätt bilarnas värden lika efter $t$ år från ${img2_9.y1}:</strong></p>
+            <p>$${img2_9.ratio}x \\cdot ${formatSvNumber(img2_9_ffA, 4)}^t = x \\cdot ${formatSvNumber(img2_9_ffV, 4)}^t \\implies ${img2_9.ratio} = \\left(\\frac{${formatSvNumber(img2_9_ffV, 4)}}{${formatSvNumber(img2_9_ffA, 4)}}\\right)^t$</p>
+            <p class="mt-1">$t = \\frac{\\lg ${img2_9.ratio}}{\\lg(${formatSvNumber(img2_9_ffV / img2_9_ffA, 4)})} \\approx ${formatSvNumber(img2_9_t, 2)}\\text{ år}$</p>
+            <p class="mt-1">Årtal: $${img2_9.y1} + ${formatSvNumber(img2_9_t, 2)} \\approx ${formatSvNumber(img2_9_exactYear, 1)} \\implies$ år $${img2_9_roundYear}$.</p>
+            <p class="mt-1 font-semibold text-emerald-800">Svar: År $${img2_9_roundYear}$</p>
           `
         }
       ];
@@ -990,7 +1238,217 @@
       partBContainer.innerHTML = '';
 
       examTasks.forEach(task => {
-        const card = createTaskCard(task);
+        const state = taskStates[task.id];
+        const card = document.createElement('article');
+        card.id = `card-${task.id}`;
+        card.className = `bg-white rounded-2xl border transition-all p-5 sm:p-6 shadow-sm ${
+          state.solved
+            ? 'border-emerald-300 bg-emerald-50/20'
+            : 'border-slate-200'
+        }`;
+
+        let inputAreaHtml = '';
+
+        if (task.type === 'math' || task.type === 'formula') {
+          const toolbarHtml = (task.toolbarButtons || []).map(btn => `
+            <button
+              type="button"
+              onclick="insertTaskSymbol('${task.id}', '${btn.insert}')"
+              class="px-2 py-1 text-xs mono-font bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 rounded border border-slate-200 transition cursor-pointer"
+            >${btn.label}</button>
+          `).join('');
+
+          inputAreaHtml = `
+            <div class="mt-4 space-y-2">
+              <div class="flex flex-wrap gap-1.5">${toolbarHtml}</div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  id="input-${task.id}"
+                  value="${state.userInput || ''}"
+                  placeholder="${task.placeholder || 'Skriv ditt svar...'}"
+                  ${state.solved ? 'disabled' : ''}
+                  onkeydown="if(event.key==='Enter') submitTask('${task.id}')"
+                  class="flex-1 mono-font text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100 disabled:text-slate-500"
+                />
+                <button
+                  type="button"
+                  onclick="submitTask('${task.id}')"
+                  ${state.solved ? 'disabled' : ''}
+                  class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 disabled:bg-emerald-600 text-white transition cursor-pointer shrink-0"
+                >
+                  ${state.solved ? '✓ Rätt svar' : 'Kontrollera svar'}
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (task.type === 'single-choice') {
+          inputAreaHtml = `
+            <div class="mt-4 space-y-2">
+              ${task.choices.map(c => `
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                  <input
+                    type="radio"
+                    name="radio-${task.id}"
+                    value="${c.id}"
+                    ${state.userInput === c.id ? 'checked' : ''}
+                    ${state.solved ? 'disabled' : ''}
+                    class="mt-1 accent-indigo-600"
+                  />
+                  <span class="text-sm text-slate-800">${c.html}</span>
+                </label>
+              `).join('')}
+              <div class="pt-1">
+                <button
+                  type="button"
+                  onclick="submitTask('${task.id}')"
+                  ${state.solved ? 'disabled' : ''}
+                  class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 disabled:bg-emerald-600 text-white transition cursor-pointer"
+                >
+                  ${state.solved ? '✓ Rätt svar' : 'Kontrollera val'}
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (task.type === 'multi-choice') {
+          const selected = Array.isArray(state.userInput) ? state.userInput : [];
+          inputAreaHtml = `
+            <div class="mt-4 space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${task.options.map(opt => `
+                  <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                    <input
+                      type="checkbox"
+                      name="chk-${task.id}"
+                      value="${opt.id}"
+                      ${selected.includes(opt.id) ? 'checked' : ''}
+                      ${state.solved ? 'disabled' : ''}
+                      class="accent-indigo-600 w-4 h-4"
+                    />
+                    <span class="text-sm text-slate-800">${opt.label}</span>
+                  </label>
+                `).join('')}
+              </div>
+              <div class="pt-1">
+                <button
+                  type="button"
+                  onclick="submitTask('${task.id}')"
+                  ${state.solved ? 'disabled' : ''}
+                  class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 disabled:bg-emerald-600 text-white transition cursor-pointer"
+                >
+                  ${state.solved ? '✓ Rätt svar' : 'Kontrollera val'}
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (task.type === 'ordering') {
+          const selectedOrder = Array.isArray(state.userInput) ? state.userInput : ['', '', '', '', ''];
+          const rankLabels = ['1:a (Störst)', '2:a', '3:e', '4:e', '5:e (Minst)'];
+          inputAreaHtml = `
+            <div class="mt-4 space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                ${rankLabels.map((lbl, idx) => `
+                  <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">${lbl}</label>
+                    <select
+                      id="order-${task.id}-${idx}"
+                      ${state.solved ? 'disabled' : ''}
+                      class="w-full text-xs font-medium bg-white border border-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    >
+                      <option value="">Välj tal...</option>
+                      ${task.items.map(it => `
+                        <option value="${it.id}" ${selectedOrder[idx] === it.id ? 'selected' : ''}>
+                          ${it.plain}
+                        </option>
+                      `).join('')}
+                    </select>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="pt-1">
+                <button
+                  type="button"
+                  onclick="submitTask('${task.id}')"
+                  ${state.solved ? 'disabled' : ''}
+                  class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 disabled:bg-emerald-600 text-white transition cursor-pointer"
+                >
+                  ${state.solved ? '✓ Rätt ordning' : 'Kontrollera ordning'}
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        // Progressive feedback & hints
+        let feedbackHtml = '';
+        if (state.feedbackMsg) {
+          const isSuccess = state.solved;
+          feedbackHtml += `
+            <div class="mt-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium animate-reveal ${
+              isSuccess
+                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                : 'bg-rose-50 text-rose-800 border border-rose-200'
+            }">
+              ${state.feedbackMsg}
+            </div>
+          `;
+        }
+
+        if (state.attempts >= 1 && !state.solved) {
+          feedbackHtml += `
+            <div class="mt-3 p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs sm:text-sm text-amber-950 animate-reveal">
+              <span class="font-bold text-amber-800 block mb-0.5">💡 Ledtråd 1:</span>
+              ${task.hint1}
+            </div>
+          `;
+        }
+
+        if (state.attempts >= 2 && !state.solved) {
+          feedbackHtml += `
+            <div class="mt-2.5 p-3.5 rounded-xl bg-orange-50/80 border border-orange-200 text-xs sm:text-sm text-orange-950 animate-reveal">
+              <span class="font-bold text-orange-800 block mb-0.5">💡 Ledtråd 2:</span>
+              ${task.hint2}
+            </div>
+          `;
+        }
+
+        if (state.attempts >= 2 && !state.solved && !state.solutionRevealed) {
+          feedbackHtml += `
+            <div class="mt-2.5">
+              <button
+                type="button"
+                onclick="revealSolution('${task.id}')"
+                class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 underline cursor-pointer"
+              >
+                Visa fullständig lösning
+              </button>
+            </div>
+          `;
+        }
+
+        if (state.solutionRevealed || state.solved) {
+          feedbackHtml += `
+            <div class="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 animate-reveal">
+              <span class="font-bold text-slate-900 block mb-1">Fullständig lösning:</span>
+              ${task.solutionHtml}
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">${task.title}</h3>
+            <span class="mono-font text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">
+              ${task.pointsLabel}
+            </span>
+          </div>
+          <div class="mt-3 text-sm sm:text-base leading-relaxed">
+            ${task.promptHtml}
+          </div>
+          ${inputAreaHtml}
+          ${feedbackHtml}
+        `;
+
         if (task.part === 'A') {
           partAContainer.appendChild(card);
         } else {
@@ -998,514 +1456,131 @@
         }
       });
 
-      typesetMath(document.body);
-      updateHeaderStats();
+      typesetMath(partAContainer);
+      typesetMath(partBContainer);
+      updateScoreboard();
     }
 
-    /**
-     * Builds the DOM element for a single task with its independent 3-step hint & grading loop.
-     */
-    function createTaskCard(task) {
-      const article = document.createElement('article');
-      article.id = `card-${task.id}`;
-      article.className = 'bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm transition-all';
-
-      // Points badge styling
-      const isCLevel = task.cPts > 0;
-      const badgeClass = isCLevel
-        ? 'bg-purple-50 text-purple-800 border-purple-200'
-        : 'bg-slate-100 text-slate-700 border-slate-200';
-
-      // Header row
-      let html = `
-        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-100">
-          <div class="flex items-center gap-2.5">
-            <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">
-              ${task.qNum}
-            </span>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900">${task.title}</h3>
-          </div>
-          <div class="flex items-center gap-2">
-            <span id="status-pill-${task.id}" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-50 text-slate-500 border border-slate-200">
-              Ej besvarad
-            </span>
-            <span class="mono-font text-xs font-semibold px-2.5 py-0.5 rounded-md border ${badgeClass}" title="Poängfördelning (E/C/A)">
-              ${task.pointsLabel}
-            </span>
-          </div>
-        </div>
-
-        <!-- Question Body -->
-        <div class="mt-4 text-sm sm:text-base">
-          ${task.promptHtml}
-        </div>
-      `;
-
-      // Input area depending on task.type
-      html += `<div class="mt-5">`;
-
-      if (task.type === 'math') {
-        const hasButtons = task.toolbarButtons && task.toolbarButtons.length > 0;
-        html += `
-          <div class="space-y-2.5">
-            ${hasButtons ? `
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-xs text-slate-400 mr-1">Infoga:</span>
-                ${task.toolbarButtons.map(btn => `
-                  <button type="button" onclick="insertAtCursor('input-${task.id}', '${btn.insert}')" class="px-2.5 py-1 text-xs mono-font bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-md border border-slate-200 cursor-pointer">${btn.label}</button>
-                `).join('')}
-              </div>
-            ` : ''}
-            ${task.formatHelp ? `<p class="text-xs text-slate-500">${task.formatHelp}</p>` : ''}
-            <div class="flex flex-col sm:flex-row gap-2.5">
-              <div class="relative flex-1">
-                <input
-                  type="text"
-                  id="input-${task.id}"
-                  placeholder="${task.placeholder}"
-                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm sm:text-base mono-font focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50/50"
-                  onkeydown="if(event.key==='Enter') handleGrade('${task.id}')"
-                />
-              </div>
-              <button
-                type="button"
-                onclick="handleGrade('${task.id}')"
-                id="grade-btn-${task.id}"
-                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0"
-              >
-                Rätta
-              </button>
-            </div>
-          </div>
-        `;
-      } else if (task.type === 'radio') {
-        html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="radio-group-${task.id}">`;
-        task.choices.forEach(ch => {
-          html += `
-            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/30 cursor-pointer transition">
-              <input type="radio" name="radio-${task.id}" value="${ch.id}" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
-              <span class="text-sm sm:text-base text-slate-800">${ch.html}</span>
-            </label>
-          `;
-        });
-        html += `</div>
-          <div class="mt-3">
-            <button
-              type="button"
-              onclick="handleGrade('${task.id}')"
-              id="grade-btn-${task.id}"
-              class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
-            >
-              Rätta
-            </button>
-          </div>
-        `;
-      } else if (task.type === 'checkbox') {
-        html += `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="checkbox-group-${task.id}">`;
-        task.options.forEach(opt => {
-          html += `
-            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/30 cursor-pointer transition">
-              <input type="checkbox" name="cb-${task.id}" value="${opt.id}" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
-              <span class="text-sm sm:text-base math-font text-slate-800">${opt.label}</span>
-            </label>
-          `;
-        });
-        html += `</div>
-          <div class="mt-3">
-            <button
-              type="button"
-              onclick="handleGrade('${task.id}')"
-              id="grade-btn-${task.id}"
-              class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
-            >
-              Rätta
-            </button>
-          </div>
-        `;
-      } else if (task.type === 'text') {
-        html += `
-          <div class="space-y-3">
-            <textarea
-              id="input-${task.id}"
-              rows="3"
-              placeholder="${task.placeholder}"
-              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50/50"
-            ></textarea>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onclick="handleGrade('${task.id}')"
-                id="grade-btn-${task.id}"
-                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
-              >
-                Rätta / Kontrollera mitt resonemang
-              </button>
-            </div>
-          </div>
-        `;
-      }
-
-      html += `</div>`;
-
-      // Dynamic Feedback, Hints (1 & 2), and Full Solution Container
-      html += `<div id="feedback-zone-${task.id}" class="mt-4 space-y-3"></div>`;
-
-      article.innerHTML = html;
-      return article;
+    function insertTaskSymbol(taskId, symbol) {
+      const inputEl = document.getElementById(`input-${taskId}`);
+      if (!inputEl || inputEl.disabled) return;
+      const start = inputEl.selectionStart || inputEl.value.length;
+      const end = inputEl.selectionEnd || inputEl.value.length;
+      inputEl.value = inputEl.value.slice(0, start) + symbol + inputEl.value.slice(end);
+      inputEl.focus();
+      inputEl.setSelectionRange(start + symbol.length, start + symbol.length);
     }
 
-    /**
-     * Inserts math symbol at cursor position inside a text input.
-     */
-    function insertAtCursor(inputId, textToInsert) {
-      const input = document.getElementById(inputId);
-      if (!input) return;
-      const start = input.selectionStart || input.value.length;
-      const end = input.selectionEnd || input.value.length;
-      const before = input.value.substring(0, start);
-      const after = input.value.substring(end);
-      input.value = before + textToInsert + after;
-      input.focus();
-      const newPos = textToInsert.endsWith('(') ? start + textToInsert.length : start + textToInsert.length;
-      input.setSelectionRange(newPos, newPos);
-    }
-
-    /**
-     * Core Grading & Progressive Hint Engine:
-     * - Never reveals the answer on first or second wrong attempt.
-     * - Attempt 1 wrong -> Unlocks Hint 1.
-     * - Attempt 2 wrong -> Unlocks Hint 2.
-     * - Attempt >= 2 wrong -> Allows unlocking full solution ("Visa rätt lösning") or shows it on Attempt 3.
-     * - Correct answer -> Immediately confirms and displays full solution.
-     */
-    function handleGrade(taskId) {
+    function submitTask(taskId) {
       const task = examTasks.find(t => t.id === taskId);
-      const st = taskStates[taskId];
-      if (!task || !st) return;
+      const state = taskStates[taskId];
+      if (!task || state.solved) return;
 
-      // Read user response and validate non-empty
       let isCorrect = false;
-      let hasInput = false;
 
-      if (task.type === 'math') {
+      if (task.type === 'math' || task.type === 'formula') {
         const inputEl = document.getElementById(`input-${taskId}`);
         const val = inputEl ? inputEl.value.trim() : '';
         if (!val) {
-          showValidationNotice(taskId, 'Skriv in ett svar i rutan innan du klickar på Rätta.');
+          state.feedbackMsg = 'Skriv in ett svar innan du kontrollerar.';
+          renderExam();
           return;
         }
-        hasInput = true;
+        state.userInput = val;
         isCorrect = task.check(val);
-      } else if (task.type === 'radio') {
+      } else if (task.type === 'single-choice') {
         const checked = document.querySelector(`input[name="radio-${taskId}"]:checked`);
         if (!checked) {
-          showValidationNotice(taskId, 'Välj ett av svarsalternativen innan du klickar på Rätta.');
+          state.feedbackMsg = 'Välj ett av svarsalternativen först.';
+          renderExam();
           return;
         }
-        hasInput = true;
-        const chosen = task.choices.find(c => c.id === checked.value);
-        isCorrect = Boolean(chosen && chosen.correct);
-      } else if (task.type === 'checkbox') {
-        const checkedBoxes = Array.from(document.querySelectorAll(`input[name="cb-${taskId}"]:checked`));
+        state.userInput = checked.value;
+        const choice = task.choices.find(c => c.id === checked.value);
+        isCorrect = Boolean(choice && choice.correct);
+      } else if (task.type === 'multi-choice') {
+        const checkedBoxes = Array.from(document.querySelectorAll(`input[name="chk-${taskId}"]:checked`)).map(el => el.value);
         if (checkedBoxes.length === 0) {
-          showValidationNotice(taskId, 'Kryssa i minst ett alternativ innan du klickar på Rätta.');
+          state.feedbackMsg = 'Markera minst ett alternativ innan du kontrollerar.';
+          renderExam();
           return;
         }
-        hasInput = true;
-        const selectedIds = checkedBoxes.map(cb => cb.value);
+        state.userInput = checkedBoxes;
         const correctIds = task.options.filter(o => o.correct).map(o => o.id);
-        isCorrect = selectedIds.length === correctIds.length && correctIds.every(id => selectedIds.includes(id));
-      } else if (task.type === 'text') {
-        const inputEl = document.getElementById(`input-${taskId}`);
-        const val = inputEl ? inputEl.value.trim() : '';
-        if (val.length < 4) {
-          showValidationNotice(taskId, 'Skriv en kort förklaring med egna ord i textrutan först.');
+        isCorrect = checkedBoxes.length === correctIds.length && correctIds.every(id => checkedBoxes.includes(id));
+      } else if (task.type === 'ordering') {
+        const chosen = [0, 1, 2, 3, 4].map(idx => {
+          const sel = document.getElementById(`order-${taskId}-${idx}`);
+          return sel ? sel.value : '';
+        });
+        state.userInput = chosen;
+        if (chosen.includes('')) {
+          state.feedbackMsg = 'Välj ett tal på samtliga fem platser innan du kontrollerar.';
+          renderExam();
           return;
         }
-        hasInput = true;
-        // Open-ended reasoning tasks guide the student through Hint 1 -> Hint 2 -> Model answer + self-check rubric
-        st.attempts += 1;
-        if (st.attempts >= 3) {
-          st.solutionRevealed = true;
+        if (new Set(chosen).size !== 5) {
+          state.feedbackMsg = 'Varje tal får bara väljas en gång.';
+          renderExam();
+          return;
         }
-        renderTaskFeedback(task, false, true);
-        updateHeaderStats();
-        return;
+        isCorrect = chosen.every((id, idx) => id === task.correctOrderIds[idx]);
       }
-
-      if (!hasInput) return;
-
-      st.attempts += 1;
 
       if (isCorrect) {
-        st.solved = true;
-        st.solutionRevealed = true;
-        renderTaskFeedback(task, true, false);
+        state.solved = true;
+        state.feedbackMsg = '✓ Helt rätt! Snyggt jobbat.';
       } else {
-        if (st.attempts >= 3) {
-          st.solutionRevealed = true;
-        }
-        renderTaskFeedback(task, false, false);
-      }
-
-      updateHeaderStats();
-    }
-
-    /**
-     * Reveals the full solution explicitly after the student has seen both hints (attempts >= 2).
-     */
-    function revealSolutionManually(taskId) {
-      const task = examTasks.find(t => t.id === taskId);
-      const st = taskStates[taskId];
-      if (!task || !st || st.attempts < 2) return;
-      st.solutionRevealed = true;
-      renderTaskFeedback(task, st.solved, task.type === 'text');
-    }
-
-    /**
-     * Handles self-assessment checkboxes for open-ended reasoning tasks (3 & 6).
-     */
-    function toggleRubricCheck(taskId) {
-      const task = examTasks.find(t => t.id === taskId);
-      const st = taskStates[taskId];
-      if (!task || !st) return;
-
-      const checks = Array.from(document.querySelectorAll(`input[name="rubric-${taskId}"]`));
-      const allChecked = checks.length > 0 && checks.every(c => c.checked);
-      st.solved = allChecked;
-
-      const pill = document.getElementById(`status-pill-${taskId}`);
-      if (pill) {
-        if (st.solved) {
-          pill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200';
-          pill.textContent = '✓ Godkänt resonemang';
+        state.attempts += 1;
+        if (state.attempts === 1) {
+          state.feedbackMsg = 'Inte riktigt rätt ännu. Läs Ledtråd 1 nedan och försök igen!';
+        } else if (state.attempts === 2) {
+          state.feedbackMsg = 'Fortfarande inte riktigt rätt. Ledtråd 2 är nu upplåst!';
         } else {
-          pill.className = 'text-xs font-medium px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200';
-          pill.textContent = 'Modellsvar upplåst';
+          state.feedbackMsg = 'Inte riktigt rätt. Du kan nu titta på den fullständiga lösningen eller försöka igen.';
         }
       }
-      updateHeaderStats();
+
+      renderExam();
     }
 
-    function showValidationNotice(taskId, msg) {
-      const zone = document.getElementById(`feedback-zone-${taskId}`);
-      if (!zone) return;
-      zone.innerHTML = `
-        <div class="p-3 rounded-xl bg-slate-100 border border-slate-300 text-xs sm:text-sm text-slate-700 animate-reveal">
-          ${msg}
-        </div>
-      `;
+    function revealSolution(taskId) {
+      if (taskStates[taskId]) {
+        taskStates[taskId].solutionRevealed = true;
+        renderExam();
+      }
     }
 
-    /**
-     * Renders the progressive feedback UI (Status banner, Hint 1, Hint 2, and Solution/Rubric).
-     */
-    function renderTaskFeedback(task, isCorrect, isTextTask) {
-      const st = taskStates[task.id];
-      const zone = document.getElementById(`feedback-zone-${task.id}`);
-      const pill = document.getElementById(`status-pill-${task.id}`);
-      const card = document.getElementById(`card-${task.id}`);
-      if (!zone || !pill || !card) return;
-
-      let blocks = [];
-
-      // Update top status pill and card border
-      if (isCorrect) {
-        pill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200';
-        pill.textContent = `✓ Rätt (försök ${st.attempts})`;
-        card.classList.remove('border-slate-200', 'border-amber-300');
-        card.classList.add('border-emerald-300');
-
-        blocks.push(`
-          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-center gap-2.5 animate-reveal">
-            <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            <div>
-              <strong>Snyggt jobbat! Ditt svar är rätt.</strong>
-              <span class="block text-xs text-emerald-700 mt-0.5">Jämför gärna din uträkning med lösningsförslaget nedan.</span>
-            </div>
-          </div>
-        `);
-      } else if (isTextTask) {
-        if (st.attempts === 1) {
-          pill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
-          pill.textContent = 'Steg 1/3 – Ledtråd 1';
-          blocks.push(`
-            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-950 text-sm animate-reveal">
-              <strong>Bra start! Kontrollera ditt resonemang mot Ledtråd 1 nedan.</strong>
-              <p class="text-xs text-amber-800 mt-0.5">Komplettera din text om något saknas och klicka på knappen igen för nästa steg.</p>
-            </div>
-          `);
-        } else if (st.attempts === 2) {
-          pill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200';
-          pill.textContent = 'Steg 2/3 – Ledtråd 2';
-          blocks.push(`
-            <div class="p-3.5 rounded-xl bg-orange-50/80 border border-orange-200 text-orange-950 text-sm animate-reveal">
-              <strong>Ledtråd 2 är nu upplåst!</strong>
-              <p class="text-xs text-orange-800 mt-0.5">Se till att du har med alla matematiska samband. Klicka en tredje gång (eller på knappen nedan) för att se modellsvar och bedömningsmatris.</p>
-            </div>
-          `);
-        } else {
-          pill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200';
-          pill.textContent = st.solved ? '✓ Godkänt resonemang' : 'Modellsvar upplåst';
-        }
-      } else {
-        // Standard math / choice wrong attempt
-        if (st.attempts === 1) {
-          pill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
-          pill.textContent = 'Försök 1 – Ledtråd 1';
-          blocks.push(`
-            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm flex items-start gap-2.5 animate-reveal">
-              <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-              <div>
-                <strong>Inte riktigt rätt på första försöket.</strong>
-                <span class="block text-xs text-rose-700 mt-0.5">Använd <strong>Ledtråd 1</strong> nedan och försök igen! Rätt svar visas inte ännu.</span>
-              </div>
-            </div>
-          `);
-        } else if (st.attempts === 2) {
-          pill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200';
-          pill.textContent = 'Försök 2 – Ledtråd 2';
-          blocks.push(`
-            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm flex items-start gap-2.5 animate-reveal">
-              <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-              <div>
-                <strong>Fortfarande inte helt rätt.</strong>
-                <span class="block text-xs text-rose-700 mt-0.5">Nu har du låst upp <strong>Ledtråd 2</strong> med mer konkret hjälp. Gör ett tredje försök eller öppna lösningen när du är redo.</span>
-              </div>
-            </div>
-          `);
-        } else {
-          pill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800';
-          pill.textContent = 'Lösning visad';
-        }
-      }
-
-      // Hint 1 (Shown when attempts >= 1 and not solved on attempt 1)
-      if (st.attempts >= 1 && !(isCorrect && st.attempts === 1)) {
-        blocks.push(`
-          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200/90 text-sm text-slate-800 animate-reveal">
-            <div class="flex items-center gap-2 font-bold text-amber-900 mb-1">
-              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-200 text-amber-900 text-xs">1</span>
-              <span>Ledtråd 1 (Konceptuell vägledning)</span>
-            </div>
-            <p class="leading-relaxed text-slate-700">${task.hint1}</p>
-          </div>
-        `);
-      }
-
-      // Hint 2 (Shown when attempts >= 2 and not solved on attempt <= 2)
-      if (st.attempts >= 2 && !(isCorrect && st.attempts <= 2)) {
-        blocks.push(`
-          <div class="p-4 rounded-xl bg-orange-50 border border-orange-200/90 text-sm text-slate-800 animate-reveal">
-            <div class="flex items-center gap-2 font-bold text-orange-900 mb-1">
-              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-orange-200 text-orange-900 text-xs">2</span>
-              <span>Ledtråd 2 (Steg-för-steg-hjälp)</span>
-            </div>
-            <p class="leading-relaxed text-slate-700">${task.hint2}</p>
-          </div>
-        `);
-      }
-
-      // Button to reveal full solution once both hints have been unlocked (attempts >= 2) and solution isn't open yet
-      if (st.attempts >= 2 && !st.solutionRevealed) {
-        blocks.push(`
-          <div class="pt-1 flex justify-end animate-reveal">
-            <button
-              type="button"
-              onclick="revealSolutionManually('${task.id}')"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white shadow-sm cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-              <span>Visa rätt lösning</span>
-            </button>
-          </div>
-        `);
-      }
-
-      // Full Solution (Shown ONLY when solved OR when st.solutionRevealed is true after >= 2 hints)
-      if (st.solutionRevealed) {
-        let rubricHtml = '';
-        if (task.type === 'text' && task.rubricItems) {
-          rubricHtml = `
-            <div class="mt-3 pt-3 border-t border-slate-200">
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Självbedömning – Bocka i det du fick med i ditt svar:</p>
-              <div class="space-y-2">
-                ${task.rubricItems.map((item, idx) => `
-                  <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
-                    <input type="checkbox" name="rubric-${task.id}" onchange="toggleRubricCheck('${task.id}')" class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
-                    <span>${item}</span>
-                  </label>
-                `).join('')}
-              </div>
-            </div>
-          `;
-        }
-
-        blocks.push(`
-          <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-800 animate-reveal">
-            <div class="flex items-center gap-2 font-bold text-slate-900 mb-2 pb-1.5 border-b border-slate-200">
-              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>Fullständig lösning</span>
-            </div>
-            <div class="space-y-1 leading-relaxed">
-              ${task.solutionHtml}
-            </div>
-            ${rubricHtml}
-          </div>
-        `);
-      }
-
-      zone.innerHTML = blocks.join('');
-      typesetMath(zone);
-    }
-
-    /**
-     * Updates top progress bar and E/C point counters.
-     */
-    function updateHeaderStats() {
-      const totalTasks = examTasks.length;
+    function updateScoreboard() {
       let solvedCount = 0;
-      let earnedE = 0;
-      let earnedC = 0;
-      let maxE = 0;
-      let maxC = 0;
+      let earnedE = 0, totalE = 0;
+      let earnedC = 0, totalC = 0;
+      let earnedA = 0, totalA = 0;
 
       examTasks.forEach(t => {
-        maxE += t.ePts;
-        maxC += t.cPts;
-        if (taskStates[t.id] && taskStates[t.id].solved) {
+        totalE += t.ePts || 0;
+        totalC += t.cPts || 0;
+        totalA += t.aPts || 0;
+        if (taskStates[t.id]?.solved) {
           solvedCount += 1;
-          earnedE += t.ePts;
-          earnedC += t.cPts;
+          earnedE += t.ePts || 0;
+          earnedC += t.cPts || 0;
+          earnedA += t.aPts || 0;
         }
       });
 
-      const pct = Math.round((solvedCount / totalTasks) * 100);
+      const totalTasks = examTasks.length;
+      const earnedTotal = earnedE + earnedC + earnedA;
+      const maxTotal = totalE + totalC + totalA;
+      const pct = totalTasks > 0 ? Math.round((solvedCount / totalTasks) * 100) : 0;
+
       document.getElementById('progress-label').textContent = `Avklarade: ${solvedCount} / ${totalTasks}`;
       document.getElementById('progress-bar').style.width = `${pct}%`;
-      document.getElementById('points-badge').textContent = `Poäng: ${earnedE + earnedC} / ${maxE + maxC} (${earnedE} E / ${earnedC} C)`;
+      document.getElementById('points-badge').textContent = `Poäng: ${earnedTotal} / ${maxTotal} (${earnedE} E / ${earnedC} C / ${earnedA} A)`;
+      document.getElementById('variant-seed-label').textContent = `Variant #${variantCount}`;
     }
 
-    /**
-     * Inline confirmation handlers for generating a new variant.
-     */
     function confirmNewVariant() {
-      const anyProgress = Object.values(taskStates).some(s => s.attempts > 0);
-      if (!anyProgress) {
-        generateNewExam(true);
-        return;
-      }
       document.getElementById('variant-confirm-banner').classList.remove('hidden');
     }
 
@@ -1522,23 +1597,22 @@
         taskStates[t.id] = {
           attempts: 0,
           solved: false,
-          solutionRevealed: false
+          solutionRevealed: false,
+          userInput: null,
+          feedbackMsg: ''
         };
       });
-      document.getElementById('variant-seed-label').textContent = `Variant #${variantCount}`;
       renderExam();
     }
 
-    /**
-     * Built-in Scientific Calculator for Part B
-     */
+    // Scientific Calculator Controls
     function toggleCalculator() {
       const panel = document.getElementById('calculator-panel');
       const btnText = document.getElementById('calc-toggle-text');
       const isHidden = panel.classList.contains('hidden');
       if (isHidden) {
         panel.classList.remove('hidden');
-        btnText.textContent = 'Dölj miniräknare';
+        btnText.textContent = 'Stäng miniräknare';
         document.getElementById('calc-input').focus();
       } else {
         panel.classList.add('hidden');
@@ -1547,39 +1621,44 @@
     }
 
     function insertCalc(str) {
-      insertAtCursor('calc-input', str);
+      const input = document.getElementById('calc-input');
+      const start = input.selectionStart || input.value.length;
+      const end = input.selectionEnd || input.value.length;
+      input.value = input.value.slice(0, start) + str + input.value.slice(end);
+      input.focus();
+      input.setSelectionRange(start + str.length, start + str.length);
     }
 
     function evaluateCalc() {
       const raw = document.getElementById('calc-input').value;
-      const res = safeEvalMath(raw);
       const resEl = document.getElementById('calc-result');
       const copyBtn = document.getElementById('calc-copy-btn');
-
-      if (isNaN(res)) {
+      const val = safeEvalMath(raw);
+      if (isNaN(val)) {
         resEl.textContent = 'Ogiltigt uttryck';
-        resEl.className = 'mono-font text-base font-semibold text-rose-600';
         copyBtn.classList.add('hidden');
       } else {
-        const rounded = Number(res.toFixed(6));
-        resEl.textContent = rounded.toString().replace('.', ',');
-        resEl.className = 'mono-font text-lg font-bold text-slate-900';
+        const rounded = Number(val.toFixed(6));
+        resEl.textContent = formatSvNumber(rounded);
+        resEl.dataset.rawVal = rounded.toString().replace('.', ',');
         copyBtn.classList.remove('hidden');
       }
     }
 
     function copyCalcResult() {
-      const txt = document.getElementById('calc-result').textContent;
-      if (txt && txt !== '—' && txt !== 'Ogiltigt uttryck') {
-        navigator.clipboard?.writeText(txt);
-        const btn = document.getElementById('calc-copy-btn');
-        btn.textContent = 'Kopierat!';
-        setTimeout(() => { btn.textContent = 'Kopiera värde'; }, 1500);
+      const rawVal = document.getElementById('calc-result').dataset.rawVal;
+      if (rawVal) {
+        const temp = document.createElement('textarea');
+        temp.value = rawVal;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
       }
     }
 
-    // Initialize exam on load
-    window.addEventListener('DOMContentLoaded', () => {
+    // Initialize on load (with fallback wait for KaTeX deferred script)
+    window.addEventListener('load', () => {
       generateNewExam(false);
     });
   </script>
